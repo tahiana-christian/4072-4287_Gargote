@@ -7,6 +7,15 @@ Prérequis : PHP 8.2+ avec `pdo_sqlite`, Composer.
 
 ## Démarrer
 
+Si le projet est récupéré depuis un dépôt Git, commencer par le cloner :
+
+```bash
+git clone <url-du-depot>
+cd <dossier-du-projet>
+```
+
+Puis :
+
 ```bash
 composer install       # seulement si le dossier vendor/ est absent
 php runway migrate     # crée database.sqlite et la table posts
