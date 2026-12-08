@@ -1,0 +1,32 @@
+{
+    "name": "app/flight-app",
+    "description": "Projet Flight PHP (base : flightphp/skeleton) avec vues PHP et SQLite",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "flightphp/core": "^3.18",
+        "flightphp/runway": "^1.2",
+        "flightphp/active-record": "^0.7",
+        "level-2/dice": "^4.0",
+        "tracy/tracy": "^2.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "classmap": [
+            "app/commands/"
+        ]
+    },
+    "config": {
+        "process-timeout": 0,
+        "sort-packages": true
+    },
+    "scripts": {
+        "start": "@php -S localhost:8000 -t public"
+    }
+}
