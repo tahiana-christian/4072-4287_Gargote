@@ -40,4 +40,14 @@ class User
             [$login, password_hash($motDePasse, PASSWORD_DEFAULT), $email, $idRole]
         );
     }
+
+    public function trouverParLogin(string $login): ?array
+    {
+        $user = $this->db->fetchRow(
+            'SELECT id, login, password, email, id_role FROM user WHERE login = ?',
+            [$login]
+        );
+
+        return $user === null ? null : $user->getData();
+    }
 }
