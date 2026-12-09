@@ -49,4 +49,23 @@ class ClientController
         ], 'content');
         $this->app->render('layout', ['title' => 'Clients']);
     }
+
+    public function afficherInscription(): void
+    {
+        $this->afficherFormulaire([], ['nom' => '', 'prenom' => '', 'telephone' => '']);
+    }
+    
+    /**
+     * @param array<string,string> $erreurs
+     * @param array<string,string> $saisie
+     */
+    private function afficherFormulaire(array $erreurs, array $saisie): void
+    {
+        $this->app->render('clients/inscription', [
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+            'succes' => $this->app->request()->query->succes === '1',
+        ], 'content');
+        $this->app->render('layout', ['title' => 'Inscription']);
+    }
 }
