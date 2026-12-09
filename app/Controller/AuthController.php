@@ -101,4 +101,14 @@ class AuthController
         ], 'content');
         $this->app->render('layout', ['title' => 'Inscription']);
     }
+
+    public function afficherConnexion(): void
+    {
+        $this->app->render('auth/connexion', [
+            'erreur' => null,
+            'login' => '',
+        ], 'content');
+
+        $this->app->render('layout', ['title' => 'Connexion']);
+    }
 }
