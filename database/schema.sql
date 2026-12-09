@@ -27,6 +27,13 @@ CREATE TABLE user (
     id_role        INTEGER NOT NULL REFERENCES role(id)
 );
 
+CREATE TABLE client (
+    id          INTEGER PRIMARY KEY,
+    nom         TEXT NOT NULL,
+    prenom      TEXT,
+    telephone   TEXT UNIQUE
+);
+
 CREATE TABLE categorie (
     id              INTEGER PRIMARY KEY,
     nom_categorie   TEXT NOT NULL UNIQUE
