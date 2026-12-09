@@ -13,6 +13,8 @@ DROP TABLE IF EXISTS categorie;
 DROP TABLE IF EXISTS client;
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS role;
+DROP TABLE IF EXISTS etat_client;
+
 
 CREATE TABLE role (
     id              INTEGER PRIMARY KEY,
@@ -31,7 +33,8 @@ CREATE TABLE client (
     id          INTEGER PRIMARY KEY,
     nom         TEXT NOT NULL,
     prenom      TEXT,
-    telephone   TEXT UNIQUE
+    telephone   TEXT UNIQUE,
+    etat_actuel INTEGER NOT NULL
 );
 
 CREATE TABLE categorie (
@@ -49,6 +52,13 @@ CREATE TABLE plat (
 CREATE TABLE etat (
     id            INTEGER PRIMARY KEY,
     nom_etat    TEXT    NOT NULL UNIQUE
+);
+
+CREATE TABLE etat_client (
+    id INTEGER PRIMARY KEY,
+    date TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_etat INTEGER NOT NULL REFERENCES etat(id),
+    id_client INTEGER NOT NULL REFERENCES client(id)
 );
 
 CREATE TABLE etat_plat (
