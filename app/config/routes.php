@@ -24,6 +24,7 @@ $router->group('', function (Router $router) use ($config) {
         $router->get('/inscription', [AuthController::class, 'afficherInscription']);
         $router->post('/inscription', [AuthController::class, 'inscrire']);
         $router->get('/connexion', [AuthController::class, 'afficherConnexion']);
+        $router->post('/connexion', [AuthController::class, 'connecter']);
         $router->get('/clients', [ClientController::class, 'index']);
         $router->get('/plats', [PlatController::class, 'index']);
         $router->get('/posts', [PostController::class, 'index']);
