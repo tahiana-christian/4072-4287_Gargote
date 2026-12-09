@@ -14,6 +14,22 @@ INSERT INTO user (login, password, email, id_role) VALUES
     ('Admin', 'Admin', 'admin@gmail.com', 4);
 
 
+-- CLIENTS
+INSERT INTO client (nom, prenom, telephone) VALUES
+    ('Rakoto',      'Jean',     '0340000001'),
+    ('Rabe',        'Marie',    '0340000002'),
+    ('Randria',     'Paul',     '0340000003'),
+    ('Razafy',      'Hery',     '0340000004'),
+    ('Rasoa',       'Lalao',    '0340000005'),
+    ('Andria',      'Feno',     '0340000006'),
+    ('Ravelo',      'Nirina',   '0340000007'),
+    ('Rajaona',     'Tiana',    '0340000008'),
+    ('Rasolo',      'Mamy',     '0340000009'),
+    ('Ranaivo',     'Haja',     '0340000010'),
+    ('Rakotobe',    'Fara',     '0340000011'),
+    ('Ratsimba',    'Zo',       '0340000012');
+
+
 -- CATEGORIES
 INSERT INTO categorie (nom_categorie) VALUES
     ('Plat'),
