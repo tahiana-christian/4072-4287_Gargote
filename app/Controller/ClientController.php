@@ -120,6 +120,11 @@ class ClientController
         $clientModel = new Client($this->db);
         $client = $clientModel->trouverParId((int)$id);
 
+        if ($client === null) {
+            $this->app->notFound();
+            return;
+        }
+
         $this->app->render('clients/detail', [
             'client' => $client,
         ], 'content');
