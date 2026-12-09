@@ -8,7 +8,10 @@
  * @var \App\Utils\Config $config
  */
 
+use App\Controller\AuthController;
+use App\Controller\ClientController;
 use App\Controller\HomeController;
+use App\Controller\PlatController;
 use App\Controller\PostController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
