@@ -56,8 +56,9 @@ class AuthController
 
         if ($saisie['email'] === '') {
             $erreurs['email'] = "L'e-mail est obligatoire.";
-        } elseif (filter_var($saisie['email'], FILTER_VALIDATE_EMAIL) === false) {
-            $erreurs['email'] = "L'e-mail n'est pas valide.";
+        } elseif (!preg_match('/^[^@\s]+@[a-z0-9.-]+\.[a-z]{2,}$/i', $saisie['email'])
+            || filter_var($saisie['email'], FILTER_VALIDATE_EMAIL) === false) {
+            $erreurs['email'] = "L'e-mail doit avoir la forme nom@domaine.com.";
         } elseif ($user->emailExiste($saisie['email'])) {
             $erreurs['email'] = 'Cet e-mail est déjà utilisé.';
         }
