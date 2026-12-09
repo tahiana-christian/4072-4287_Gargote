@@ -68,4 +68,44 @@ class ClientController
         ], 'content');
         $this->app->render('layout', ['title' => 'Inscription']);
     }
+
+    public function inscrire(): void
+    {
+        $data = $this->app->request()->data;
+        $saisie = [
+            'nom' => trim((string) $data->nom),
+            'prenom' => trim((string) $data->prenom),
+            'telephone' => trim((string) $data->telephone),
+        ];
+
+        $client = new Client($this->db);
+        $erreurs = [];
+
+        if ($saisie['nom'] === '') {
+            $erreurs['nom'] = 'Le nom est obligatoire.';
+        }
+
+        if ($saisie['prenom'] === '') {
+            $erreurs['prenom'] = "Le prenom est obligatoire.";
+        }
+
+        if ($saisie['telephone'] === '') {
+            $erreurs['telephone'] = "Le telephone est obligatoire.";
+        }
+
+        if ($erreurs !== []) {
+            $this->afficherFormulaire($erreurs, $saisie);
+            return;
+        }
+
+        try {
+            $client->creer($saisie['nom'], $saisie['prenom'], $saisie['telephone']);
+        } catch (Throwable $e) {
+            Debugger::log($e);
+            $this->afficherFormulaire(['general' => "L'inscription n'a pas pu aboutir. Réessayez plus tard."], $saisie);
+            return;
+        }
+
+        $this->app->redirect('/inscription/client?succes=1');
+    }
 }
