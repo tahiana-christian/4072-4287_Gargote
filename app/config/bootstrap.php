@@ -20,6 +20,10 @@ $projectRoot = dirname(__DIR__, 2);
 
 require $projectRoot . $ds . 'vendor' . $ds . 'autoload.php';
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+};
+
 use App\Utils\Config;
 use App\Utils\Env;
 
