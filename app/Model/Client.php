@@ -37,5 +37,13 @@ class Client
         );
     }
 
+    public function creer(string $nom, string $prenom, string $telephone): void
+    {
+        $this->db->runQuery(
+            'INSERT INTO client (nom, prenom, telephone) VALUES (?, ?, ?)',
+            [$nom, $prenom, $telephone]
+        );
+    }
+
     // ===== FIN : REQUÊTE AVEC PAGINATION =====
 }
