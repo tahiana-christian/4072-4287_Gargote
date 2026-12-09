@@ -15,19 +15,19 @@ INSERT INTO user (login, password, email, id_role) VALUES
 
 
 -- CLIENTS
-INSERT INTO client (nom, prenom, telephone) VALUES
-    ('Rakoto',      'Jean',     '0340000001'),
-    ('Rabe',        'Marie',    '0340000002'),
-    ('Randria',     'Paul',     '0340000003'),
-    ('Razafy',      'Hery',     '0340000004'),
-    ('Rasoa',       'Lalao',    '0340000005'),
-    ('Andria',      'Feno',     '0340000006'),
-    ('Ravelo',      'Nirina',   '0340000007'),
-    ('Rajaona',     'Tiana',    '0340000008'),
-    ('Rasolo',      'Mamy',     '0340000009'),
-    ('Ranaivo',     'Haja',     '0340000010'),
-    ('Rakotobe',    'Fara',     '0340000011'),
-    ('Ratsimba',    'Zo',       '0340000012');
+INSERT INTO client (nom, prenom, telephone, etat_actuel) VALUES
+    ('Rakoto',      'Jean',     '0340000001', 1),
+    ('Rabe',        'Marie',    '0340000002', 1),
+    ('Randria',     'Paul',     '0340000003', 1),
+    ('Razafy',      'Hery',     '0340000004', 1),
+    ('Rasoa',       'Lalao',    '0340000005', 1),
+    ('Andria',      'Feno',     '0340000006', 1),
+    ('Ravelo',      'Nirina',   '0340000007', 1),
+    ('Rajaona',     'Tiana',    '0340000008', 1),
+    ('Rasolo',      'Mamy',     '0340000009', 1),
+    ('Ranaivo',     'Haja',     '0340000010', 1),
+    ('Rakotobe',    'Fara',     '0340000011', 1),
+    ('Ratsimba',    'Zo',       '0340000012', 1);
 
 
 -- CATEGORIES
