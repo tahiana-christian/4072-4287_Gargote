@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Model\User;
+use flight\database\SimplePdo;
+use flight\Engine;
+use RuntimeException;
+use Throwable;
+use Tracy\Debugger;
+
+class AuthController
+{
+    /** @var Engine<object> */
+    private $app;
+
+    /** @var SimplePdo */
+    private $db;
+
+    /**
+     * @param Engine<object> $app
+     */
+    public function __construct(Engine $app, SimplePdo $db)
+    {
+        $this->app = $app;
+        $this->db = $db;
+    }
+
+    public function afficherInscription(): void
+    {
+        $this->afficherFormulaire([], ['login' => '', 'email' => '']);
+    }
+
+    public function inscrire(): void
+    {
+        $data = $this->app->request()->data;
+        $saisie = [
+            'login' => trim((string) $data->login),
+            'email' => trim((string) $data->email),
+        ];
+        $motDePasse = (string) $data->password;
+        $confirmation = (string) $data->password_confirmation;
+
+        $user = new User($this->db);
+        $erreurs = [];
+
+        if ($saisie['login'] === '') {
+            $erreurs['login'] = 'Le login est obligatoire.';
+        } elseif (mb_strlen($saisie['login']) < 3 || mb_strlen($saisie['login']) > 30) {
+            $erreurs['login'] = 'Le login doit contenir entre 3 et 30 caractères.';
+        } elseif ($user->loginExiste($saisie['login'])) {
+            $erreurs['login'] = 'Ce login est déjà utilisé.';
+        }
+
+        if ($saisie['email'] === '') {
+            $erreurs['email'] = "L'e-mail est obligatoire.";
+        } elseif (filter_var($saisie['email'], FILTER_VALIDATE_EMAIL) === false) {
+            $erreurs['email'] = "L'e-mail n'est pas valide.";
+        } elseif ($user->emailExiste($saisie['email'])) {
+            $erreurs['email'] = 'Cet e-mail est déjà utilisé.';
+        }
+
+        if (mb_strlen($motDePasse) < 8) {
+            $erreurs['password'] = 'Le mot de passe doit contenir au moins 8 caractères.';
+        } elseif ($motDePasse !== $confirmation) {
+            $erreurs['password_confirmation'] = 'Les deux mots de passe ne correspondent pas.';
+        }
+
+        if ($erreurs !== []) {
+            $this->afficherFormulaire($erreurs, $saisie);
+            return;
+        }
+
+        try {
+            $idRole = $user->idRole('Utilisateur');
+            if ($idRole === null) {
+                throw new RuntimeException('Rôle Utilisateur introuvable');
+            }
+            $user->creer($saisie['login'], $saisie['email'], $motDePasse, $idRole);
+        } catch (Throwable $e) {
+            Debugger::log($e);
+            $this->afficherFormulaire(['general' => "L'inscription n'a pas pu aboutir. Réessayez plus tard."], $saisie);
+            return;
+        }
+
+        $this->app->redirect('/inscription?succes=1');
+    }
+
+    /**
+     * @param array<string,string> $erreurs
+     * @param array<string,string> $saisie
+     */
+    private function afficherFormulaire(array $erreurs, array $saisie): void
+    {
+        $this->app->render('auth/inscription', [
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+            'succes' => $this->app->request()->query->succes === '1',
+        ], 'content');
+        $this->app->render('layout', ['title' => 'Inscription']);
+    }
+}
