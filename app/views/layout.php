@@ -83,6 +83,7 @@
             <a href="<?= $base_url ?>clients">Clients</a>
             <a href="<?= $base_url ?>plats">Plats</a>
             <a href="<?= $base_url ?>inscription">Inscription</a>
+            <a href="<?= $base_url ?>connexion">Connexion</a>
         </nav>
     </header>
     <main>
