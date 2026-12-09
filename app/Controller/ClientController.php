@@ -93,6 +93,10 @@ class ClientController
 
         if ($saisie['telephone'] === '') {
             $erreurs['telephone'] = "Le telephone est obligatoire.";
+        } elseif (!preg_match('/^[0-9]{10}$/', $saisie['telephone'])) {
+            $erreurs['telephone'] = 'Le telephone doit contenir 10 chiffres.';
+        } elseif ($client->telephoneExiste($saisie['telephone'])) {
+            $erreurs['telephone'] = 'Ce numero est deja utilise.';
         }
 
         if ($erreurs !== []) {
