@@ -114,4 +114,18 @@ class ClientController
 
         $this->app->redirect('/inscription/client?succes=1');
     }
+
+    public function afficherDetail(string $id): void
+    {
+        $clientModel = new Client($this->db);
+        $client = $clientModel->trouverParId((int)$id);
+
+        $this->app->render('clients/detail', [
+            'client' => $client,
+        ], 'content');
+
+        $this->app->render('layout', [
+            'title' => 'Detail'
+        ]);
+    }
 }
