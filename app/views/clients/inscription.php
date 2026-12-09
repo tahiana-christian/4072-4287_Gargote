@@ -7,7 +7,7 @@
  */
 ?>
 <div class="card">
-    <h1>Créer un compte</h1>
+    <h1>Créer un compte client</h1>
 
     <?php if ($succes): ?>
         <p class="alerte succes">Votre compte a bien été créé.</p>
