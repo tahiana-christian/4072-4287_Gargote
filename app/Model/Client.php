@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Model;
+
+use flight\database\SimplePdo;
+
+class Client
+{
+    /** @var SimplePdo */
+    private $db;
+
+    public function __construct(SimplePdo $db)
+    {
+        $this->db = $db;
+    }
+
+    // ===== DÉBUT : REQUÊTE AVEC PAGINATION =====
+
+    public function compter(): int
+    {
+        return (int) $this->db->fetchField('SELECT COUNT(*) FROM client');
+    }
+
+    /**
+     * @return array<int,mixed>
+     */
+    public function listerPage(int $limite, int $offset): array
+    {
+        return $this->db->fetchAll(
+            'SELECT id, nom, prenom, telephone
+             FROM client
+             ORDER BY nom, prenom
+             LIMIT ? OFFSET ?',
+            [$limite, $offset]
+        );
+    }
+
+    // ===== FIN : REQUÊTE AVEC PAGINATION =====
+}
