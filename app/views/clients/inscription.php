@@ -38,7 +38,8 @@
 
         <div class="champ">
             <label for="telephone">Telephone</label>
-            <input type="text" id="telephone" name="telephone" required>
+            <input type="tel" id="telephone" name="telephone" required
+                value="<?= htmlspecialchars($saisie['telephone']) ?>">
             <?php if (isset($erreurs['telephone'])): ?>
                 <p class="erreur-champ"><?= htmlspecialchars($erreurs['telephone']) ?></p>
             <?php endif; ?>
