@@ -80,8 +80,9 @@
         <div class="brand">FlightPHP</div>
         <nav>
             <a href="<?= $base_url ?>">Accueil</a>
-            <a href="<?= $base_url ?>posts">Posts</a>
-            <a href="<?= $base_url ?>api/posts">API</a>
+            <a href="<?= $base_url ?>clients">Clients</a>
+            <a href="<?= $base_url ?>plats">Plats</a>
+            <a href="<?= $base_url ?>inscription">Inscription</a>
         </nav>
     </header>
     <main>
