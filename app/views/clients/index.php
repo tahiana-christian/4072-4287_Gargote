@@ -17,14 +17,12 @@
         <p class="muted"><?= $total ?> client(s) au total</p>
         <table>
             <thead>
-                <tr><th>Nom</th><th>Prénom</th><th>Téléphone</th></tr>
+                <tr><th>Nom</th></tr>
             </thead>
             <tbody>
                 <?php foreach ($clients as $client): ?>
                     <tr>
                         <td><?= htmlspecialchars($client['nom']) ?></td>
-                        <td><?= htmlspecialchars((string) $client['prenom']) ?></td>
-                        <td><?= htmlspecialchars((string) $client['telephone']) ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
