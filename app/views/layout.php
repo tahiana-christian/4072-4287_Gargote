@@ -57,6 +57,21 @@
         ul.posts { list-style: none; padding: 0; margin: 0; }
         ul.posts li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
         ul.posts li:last-child { border-bottom: none; }
+                table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); }
+        .nombre { text-align: right; }
+        .pagination { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+        .pagination a, .pagination .page-actuelle { padding: 0.3rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; }
+        .pagination .page-actuelle { background: var(--accent); color: #fff; font-weight: 700; }
+        .champ { margin-bottom: 1rem; }
+        .champ label { display: block; margin-bottom: 0.3rem; }
+        .champ input { width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+        button { padding: 0.6rem 1.2rem; border: none; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+        .alerte { padding: 0.75rem 1rem; border-radius: 6px; }
+        .alerte.succes { background: #12391f; border: 1px solid #2f8f4e; }
+        .alerte.erreur { background: #3d1518; border: 1px solid #c2414b; }
+        .erreur-champ { color: #ff8a93; margin: 0.3rem 0 0; font-size: 0.9rem; }
+        .vide { color: var(--muted); font-style: italic; }
         code { background: #0b1018; padding: 0.15rem 0.4rem; border-radius: 4px; }
     </style>
 </head>
