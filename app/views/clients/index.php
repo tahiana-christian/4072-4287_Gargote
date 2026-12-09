@@ -22,7 +22,7 @@
             <tbody>
                 <?php foreach ($clients as $client): ?>
                     <tr>
-                        <td><?= htmlspecialchars($client['nom']) ?></td>
+                        <td><a href="<?= $base_url ?>clients/<?= $client['id'] ?>"><?= htmlspecialchars($client['nom']) ?></a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
