@@ -84,6 +84,9 @@
             <a href="<?= $base_url ?>plats">Plats</a>
             <a href="<?= $base_url ?>inscription">Inscription</a>
             <a href="<?= $base_url ?>connexion">Connexion</a>
+            <?php if (isset($_SESSION['user'])): ?>
+                <a href="<?= $base_url ?>deconnexion">Deconnexion</a>
+            <?php endif; ?>
         </nav>
     </header>
     <main>
