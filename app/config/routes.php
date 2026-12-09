@@ -30,6 +30,5 @@ $router->group('', function (Router $router) use ($config) {
         $router->post('/clients', [ClientController::class, 'inscrire']);
         $router->get('/inscription/client', [ClientController::class, 'afficherInscription']);
         $router->get('/plats', [PlatController::class, 'index']);
-        $router->get('/posts', [PostController::class, 'index']);
     }
 }, [SecurityHeadersMiddleware::class]);
