@@ -37,6 +37,14 @@ class Client
         );
     }
 
+    
+    // ===== FIN : REQUÊTE AVEC PAGINATION =====
+
+    public function telephoneExiste(string $telephone): bool
+    {
+        return (int) $this->db->fetchField('SELECT COUNT(*) FROM client WHERE telephone = ?', [$telephone]) > 0;
+    }
+
     public function creer(string $nom, string $prenom, string $telephone): void
     {
         $this->db->runQuery(
@@ -44,6 +52,4 @@ class Client
             [$nom, $prenom, $telephone]
         );
     }
-
-    // ===== FIN : REQUÊTE AVEC PAGINATION =====
 }
