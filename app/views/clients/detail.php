@@ -1,6 +1,6 @@
 <?php
 /**
- * @var string $message
+ * @var array<string,mixed> $client
  * @var string $base_url
  */
 ?>
