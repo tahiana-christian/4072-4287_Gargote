@@ -52,4 +52,14 @@ class Client
             [$nom, $prenom, $telephone]
         );
     }
+
+    public function trouverParId(int $id): ?array
+    {
+        $client = $this->db->fetchRow(
+            'SELECT id, nom, prenom, telephone FROM client WHERE id = ?',
+            [$id]
+        );
+
+        return $client === null ? null : $client->getData();
+    }
 }
