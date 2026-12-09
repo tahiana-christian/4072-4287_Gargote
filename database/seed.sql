@@ -71,7 +71,9 @@ INSERT INTO etat (nom_etat) VALUES
     ('En préparation'),
     ('Prête'),
     ('Servie'),
-    ('Annulée');
+    ('Annulée'),
+    ('Actif'),
+    ('Supprimé');
 
 
 -- ETAT DES TABLES
