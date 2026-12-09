@@ -18,19 +18,24 @@ Puis :
 
 ```bash
 composer install       # seulement si le dossier vendor/ est absent
-php runway migrate     # crée database.sqlite et la table posts
 composer start         # http://localhost:8000
 ```
 
-Pages d'exemple : `/`, `/posts`, `/posts/1`, `/api/posts`.
+Créer la base `database.sqlite` à partir des scripts `database/schema.sql` et `database/seed.sql` (PowerShell, depuis la racine du projet) :
+
+```powershell
+php -r '$p = new PDO(''sqlite:database.sqlite''); $p->exec(file_get_contents(''database/schema.sql'')); $p->exec(file_get_contents(''database/seed.sql''));'
+```
+
+Pages : `/`, `/clients`, `/plats`, `/inscription`.
 
 ## Structure
 
 ```
 app/
 ├── config/       config.php (base SQLite), routes.php, services.php, bootstrap.php
-├── Controller/   contrôleurs (HomeController, PostController)
-├── Model/        modèles ActiveRecord (Post)
+├── Controller/   contrôleurs (HomeController, AuthController, ClientController, PlatController)
+├── Model/        modèles (User, Client, Plat)
 ├── Middleware/   en-têtes de sécurité
 ├── Utils/        Config, Env, DatabaseFactory
 ├── commands/     commande « php runway migrate »
@@ -55,8 +60,9 @@ public/           index.php (point d'entrée web)
 
 ## Ajouter une table
 
-1. Fichier `migrations/AAAAMMJJHHMMSS_nom.sql` avec le `CREATE TABLE`.
-2. `php runway migrate`
-3. Modèle dans `app/Model/` sur le modèle de `Post.php`.
+1. Ajouter le `CREATE TABLE` dans `database/schema.sql` (et son `DROP TABLE IF EXISTS` en haut du fichier).
+2. Ajouter des données de démonstration dans `database/seed.sql`.
+3. Recréer la base avec la commande de la section « Démarrer ».
+4. Modèle dans `app/Model/` sur le modèle de `Plat.php`.
 
 Documentation : https://docs.flightphp.com
