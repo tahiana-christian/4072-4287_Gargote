@@ -111,4 +111,54 @@ class AuthController
 
         $this->app->render('layout', ['title' => 'Connexion']);
     }
+
+    public function connecter(): void
+    {
+        $data = $this->app->request()->data;
+
+        $login = trim((string) $data->login);
+        $motDePasse = (string) $data->password;
+
+        $erreur = null;
+
+        if ($login === '') {
+            $erreur = 'Le login est obligatoire.';
+        } elseif ($motDePasse === '') {
+            $erreur = 'Le mot de passe est obligatoire.';
+        }
+
+        if ($erreur !== null) {
+            $this->app->render('auth/connexion', [
+                'erreur' => $erreur,
+                'login' => $login,
+            ], 'content');
+
+            $this->app->render('layout', ['title' => 'Connexion']);
+            return;
+        }
+
+        $userModel = new User($this->db);
+        $user = $userModel->trouverParLogin($login);
+
+        if ($user === null || !password_verify($motDePasse, $user['password'])) {
+            $this->app->render('auth/connexion', [
+                'erreur' => 'Login ou mot de passe incorrect.',
+                'login' => $login,
+            ], 'content');
+
+            $this->app->render('layout', ['title' => 'Connexion']);
+            return;
+        }
+
+        session_regenerate_id(true);
+
+        $_SESSION['user'] = [
+            'id' => $user['id'],
+            'login' => $user['login'],
+            'email' => $user['email'],
+            'id_role' => $user['id_role']
+        ];
+
+        $this->app->redirect('/');
+    }
 }
