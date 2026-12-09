@@ -7,6 +7,8 @@ namespace App\Controller;
 use App\Model\Client;
 use flight\database\SimplePdo;
 use flight\Engine;
+use Throwable;
+use Tracy\Debugger;
 
 class ClientController
 {
