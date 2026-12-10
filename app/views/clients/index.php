@@ -17,7 +17,7 @@
         <p class="muted"><?= $total ?> client(s) au total</p>
         <table>
             <thead>
-                <tr><th>Nom</th></tr>
+                <tr><th>Nom</th><th>Action</th></tr>
             </thead>
             <tbody>
                 <?php foreach ($clients as $client): ?>
