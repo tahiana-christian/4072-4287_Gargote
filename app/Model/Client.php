@@ -74,4 +74,14 @@ class Client
 
         return $client === null ? null : $client->getData();
     }
+
+    public function trouverEtatParId(string $nomEtat): ?array
+    {
+        $etat = $this->db->fetchRow(
+            'SELECT id FROM etat WHERE nom_etat = ?',
+            [$nomEtat]
+        );
+
+        return $etat === null ? null : $etat->getData();
+    }
 }
