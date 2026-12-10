@@ -213,4 +213,14 @@ class ClientController
         ], 'content');
         $this->app->render('layout', ['title' => 'Modifier un client']);
     }
+
+    public function modifierEtat(string $id): void
+    {
+
+        $clientModel = new Client($this->db);
+
+        $clientModel->modifierEtatClient((int) $id);
+
+        $this->app->redirect('/clients');
+    }
 }
