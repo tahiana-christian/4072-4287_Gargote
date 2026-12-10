@@ -66,7 +66,7 @@
         .champ { margin-bottom: 1rem; }
         .champ label { display: block; margin-bottom: 0.3rem; }
         .champ input { width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-        button { padding: 0.6rem 1.2rem; border: none; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+        button, .bouton { display: inline-block; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; }
         .alerte { padding: 0.75rem 1rem; border-radius: 6px; }
         .alerte.succes { background: #12391f; border: 1px solid #2f8f4e; }
         .alerte.erreur { background: #3d1518; border: 1px solid #c2414b; }
