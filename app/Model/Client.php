@@ -29,8 +29,9 @@ class Client
     public function listerPage(int $limite, int $offset): array
     {
         return $this->db->fetchAll(
-            'SELECT id, nom, prenom, telephone
+            'SELECT id, nom, prenom, telephone, etat_actuel
              FROM client
+             WHERE etat_actuel = 1
              ORDER BY nom, prenom
              LIMIT ? OFFSET ?',
             [$limite, $offset]
@@ -67,7 +68,7 @@ class Client
     public function trouverParId(int $id): ?array
     {
         $client = $this->db->fetchRow(
-            'SELECT id, nom, prenom, telephone FROM client WHERE id = ?',
+            'SELECT id, nom, prenom, telephone, etat_actuel FROM client WHERE id = ?',
             [$id]
         );
 
