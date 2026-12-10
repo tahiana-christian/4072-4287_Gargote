@@ -56,6 +56,14 @@ class Client
         );
     }
 
+    public function modifier(int $id, string $nom, string $prenom, string $telephone): void
+    {
+        $this->db->runQuery(
+            'UPDATE client SET nom = ?, prenom = ?, telephone = ? WHERE id = ?',
+            [$nom, $prenom, $telephone, $id]
+        );
+    }
+
     public function trouverParId(int $id): ?array
     {
         $client = $this->db->fetchRow(
