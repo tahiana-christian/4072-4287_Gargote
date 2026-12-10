@@ -84,4 +84,26 @@ class Client
 
         return $etat === null ? null : $etat->getData();
     }
+
+    public function modifierEtatClient(int $id): void
+    {
+
+        $clientActu = $this->trouverParId($id);
+        $etatActu = $clientActu['etat_actuel'];
+
+        $etat = $etatActu == 1 ? 0 : 1;
+        $nomEtat = $etatActu == 1 ? 'Supprimé' : 'Actif';
+        $newEtat = $this->trouverEtatParId($nomEtat);
+        $idEtat = $newEtat['id'];
+
+        $this->db->runQuery(
+            'INSERT INTO etat_client (id_etat, id_client) VALUES (?, ?)',
+            [$idEtat, $id]
+        );
+
+        $this->db->runQuery(
+            'UPDATE client SET etat_actuel = ? WHERE id = ?',
+            [$etat, $id]
+        );
+    }
 }
