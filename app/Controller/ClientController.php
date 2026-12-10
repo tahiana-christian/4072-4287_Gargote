@@ -71,16 +71,28 @@ class ClientController
         $this->app->render('layout', ['title' => 'Inscription']);
     }
 
-    public function inscrire(): void
+    /**
+     * @return array<string,string>
+     */
+    private function lireSaisie(): array
     {
         $data = $this->app->request()->data;
-        $saisie = [
+
+        return [
             'nom' => trim((string) $data->nom),
             'prenom' => trim((string) $data->prenom),
             'telephone' => trim((string) $data->telephone),
         ];
+    }
 
-        $client = new Client($this->db);
+    /**
+     * Règles communes à la création et à la modification.
+     *
+     * @param array<string,string> $saisie
+     * @return array<string,string>
+     */
+    private function valider(array $saisie, Client $client, int $saufId = 0): array
+    {
         $erreurs = [];
 
         if ($saisie['nom'] === '') {
@@ -95,9 +107,18 @@ class ClientController
             $erreurs['telephone'] = "Le telephone est obligatoire.";
         } elseif (!preg_match('/^[0-9]{10}$/', $saisie['telephone'])) {
             $erreurs['telephone'] = 'Le telephone doit contenir 10 chiffres.';
-        } elseif ($client->telephoneExiste($saisie['telephone'])) {
+        } elseif ($client->telephoneExiste($saisie['telephone'], $saufId)) {
             $erreurs['telephone'] = 'Ce numero est deja utilise.';
         }
+
+        return $erreurs;
+    }
+
+    public function inscrire(): void
+    {
+        $saisie = $this->lireSaisie();
+        $client = new Client($this->db);
+        $erreurs = $this->valider($saisie, $client);
 
         if ($erreurs !== []) {
             $this->afficherFormulaire($erreurs, $saisie);
@@ -127,10 +148,69 @@ class ClientController
 
         $this->app->render('clients/detail', [
             'client' => $client,
+            'modifie' => $this->app->request()->query->modifie === '1',
         ], 'content');
 
         $this->app->render('layout', [
             'title' => 'Detail'
         ]);
+    }
+
+    public function afficherModification(string $id): void
+    {
+        $client = (new Client($this->db))->trouverParId((int) $id);
+
+        if ($client === null) {
+            $this->app->notFound();
+            return;
+        }
+
+        $this->afficherFormulaireModification((int) $id, [], [
+            'nom' => (string) $client['nom'],
+            'prenom' => (string) $client['prenom'],
+            'telephone' => (string) $client['telephone'],
+        ]);
+    }
+
+    public function modifier(string $id): void
+    {
+        $clientModel = new Client($this->db);
+
+        if ($clientModel->trouverParId((int) $id) === null) {
+            $this->app->notFound();
+            return;
+        }
+
+        $saisie = $this->lireSaisie();
+        $erreurs = $this->valider($saisie, $clientModel, (int) $id);
+
+        if ($erreurs !== []) {
+            $this->afficherFormulaireModification((int) $id, $erreurs, $saisie);
+            return;
+        }
+
+        try {
+            $clientModel->modifier((int) $id, $saisie['nom'], $saisie['prenom'], $saisie['telephone']);
+        } catch (Throwable $e) {
+            Debugger::log($e);
+            $this->afficherFormulaireModification((int) $id, ['general' => "La modification n'a pas pu aboutir. Réessayez plus tard."], $saisie);
+            return;
+        }
+
+        $this->app->redirect('/clients/' . $id . '?modifie=1');
+    }
+
+    /**
+     * @param array<string,string> $erreurs
+     * @param array<string,string> $saisie
+     */
+    private function afficherFormulaireModification(int $id, array $erreurs, array $saisie): void
+    {
+        $this->app->render('clients/modifier', [
+            'id' => $id,
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+        ], 'content');
+        $this->app->render('layout', ['title' => 'Modifier un client']);
     }
 }
