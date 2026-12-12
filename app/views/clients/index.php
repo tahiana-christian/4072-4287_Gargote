@@ -27,7 +27,7 @@
                 <?php foreach ($clients as $client): ?>
                     <tr>
                         <td><a href="<?= $base_url ?>clients/<?= $client['id'] ?>"><?= htmlspecialchars($client['nom']) ?></a></td>
-                        <td><a class="bouton" href="<?= $base_url ?>clients/<?= $client['id'] ?>/etat">Supprimer</a></td>
+                        <td><a class="bouton" href="<?= $base_url ?>clients/<?= $client['id'] ?>/supprimer">Supprimer</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
