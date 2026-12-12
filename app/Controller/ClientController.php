@@ -48,6 +48,7 @@ class ClientController
             'total' => $total,
             'page' => $page,
             'nbPages' => $nbPages,
+            'supprime' => $this->app->request()->query->supprime === '1',
         ], 'content');
         $this->app->render('layout', ['title' => 'Clients']);
     }
