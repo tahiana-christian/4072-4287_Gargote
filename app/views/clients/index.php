@@ -27,7 +27,7 @@
                 <tr><th>Nom</th><th style="width: 220px">Action</th></tr>
             </thead>
             <tbody>
-                <?php $peutSupprimer = in_array($_SESSION['user']['role'] ?? '', ['Gestionnaire', 'Administrateur'], true); ?>
+                <?php $peutSupprimer = ($_SESSION['user']['role'] ?? '') === 'Administrateur'; ?>
                 <?php foreach ($clients as $client): ?>
                     <tr>
                         <td><a href="<?= $base_url ?>clients/<?= $client['id'] ?>"><?= htmlspecialchars($client['nom']) ?></a></td>
