@@ -52,7 +52,7 @@ class Client
     public function creer(string $nom, string $prenom, string $telephone): void
     {
         $this->db->runQuery(
-            'INSERT INTO client (nom, prenom, telephone) VALUES (?, ?, ?)',
+            'INSERT INTO client (nom, prenom, telephone, etat_actuel) VALUES (?, ?, ?, 1)',
             [$nom, $prenom, $telephone]
         );
     }
