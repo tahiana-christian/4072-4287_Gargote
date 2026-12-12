@@ -263,4 +263,16 @@ class ClientController
 
         $this->app->redirect('/clients?supprime=1');
     }
+
+    /**
+     * @param array<string,mixed> $client
+     */
+    private function afficherConfirmation(array $client, ?string $erreur): void
+    {
+        $this->app->render('clients/supprimer', [
+            'client' => $client,
+            'erreur' => $erreur,
+        ], 'content');
+        $this->app->render('layout', ['title' => 'Supprimer un client']);
+    }
 }
