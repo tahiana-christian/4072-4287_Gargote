@@ -35,16 +35,17 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
 
         $router->group('', function (Router $router) {
             $router->get('/deconnexion', [AuthController::class, 'deconnecter']);
+            $router->get('/plats', [PlatController::class, 'index']);
+        }, [$connecte]);
+
+        $router->group('', function (Router $router) {
             $router->get('/clients', [ClientController::class, 'index']);
             $router->post('/clients', [ClientController::class, 'inscrire']);
             $router->get('/clients/@id:[0-9]+', [ClientController::class, 'afficherDetail']);
             $router->get('/clients/@id:[0-9]+/modifier', [ClientController::class, 'afficherModification']);
             $router->post('/clients/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
             $router->get('/inscription/client', [ClientController::class, 'afficherInscription']);
-            $router->get('/plats', [PlatController::class, 'index']);
-        }, [$connecte]);
 
-        $router->group('', function (Router $router) {
             $router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
             $router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
         }, [$gestionnaire]);
