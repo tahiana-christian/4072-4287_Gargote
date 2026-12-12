@@ -215,13 +215,36 @@ class ClientController
         $this->app->render('layout', ['title' => 'Modifier un client']);
     }
 
-    public function modifierEtat(string $id): void
+    public function confirmerSuppression(string $id): void
     {
+        $client = $this->trouverClientActif(new Client($this->db), $id);
 
+        if ($client === null) {
+            $this->app->notFound();
+            return;
+        }
+
+        $this->afficherConfirmation($client, null);
+    }
+
+    public function supprimer(string $id): void
+    {
         $clientModel = new Client($this->db);
+        $client = $this->trouverClientActif($clientModel, $id);
 
-        $clientModel->modifierEtatClient((int) $id);
+        if ($client === null) {
+            $this->app->notFound();
+            return;
+        }
 
-        $this->app->redirect('/clients');
+        try {
+            $clientModel->modifierEtatClient((int) $id);
+        } catch (Throwable $e) {
+            Debugger::log($e);
+            $this->afficherConfirmation($client, "La suppression n'a pas pu aboutir. Réessayez plus tard.");
+            return;
+        }
+
+        $this->app->redirect('/clients?supprime=1');
     }
 }
