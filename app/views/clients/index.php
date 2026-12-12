@@ -11,6 +11,10 @@
     <h1>Clients</h1>
     <a href="<?= $base_url ?>inscription/client">Ajouter client</a>
 
+    <?php if ($supprime): ?>
+        <p class="alerte succes">Le client a bien été supprimé.</p>
+    <?php endif; ?>
+
     <?php if ($total === 0): ?>
         <p class="vide">Aucun client enregistré pour le moment.</p>
     <?php else: ?>
