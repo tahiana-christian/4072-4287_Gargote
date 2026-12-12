@@ -26,19 +26,27 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
 
     // Ces pages ont besoin de la base de données.
     if (DatabaseFactory::isEnabled($config)) {
-        $router->get('/inscription', [AuthController::class, 'afficherInscription']);
-        $router->post('/inscription', [AuthController::class, 'inscrire']);
-        $router->get('/connexion', [AuthController::class, 'afficherConnexion']);
-        $router->post('/connexion', [AuthController::class, 'connecter']);
-        $router->get('/deconnexion', [AuthController::class, 'deconnecter']);
-        $router->get('/clients', [ClientController::class, 'index']);
-        $router->post('/clients', [ClientController::class, 'inscrire']);
-        $router->get('/clients/@id:[0-9]+', [ClientController::class, 'afficherDetail']);
-        $router->get('/clients/@id:[0-9]+/modifier', [ClientController::class, 'afficherModification']);
-        $router->post('/clients/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
-        $router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
-        $router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
-        $router->get('/inscription/client', [ClientController::class, 'afficherInscription']);
-        $router->get('/plats', [PlatController::class, 'index']);
+        $router->group('', function (Router $router) {
+            $router->get('/inscription', [AuthController::class, 'afficherInscription']);
+            $router->post('/inscription', [AuthController::class, 'inscrire']);
+            $router->get('/connexion', [AuthController::class, 'afficherConnexion']);
+            $router->post('/connexion', [AuthController::class, 'connecter']);
+        }, [$visiteur]);
+
+        $router->group('', function (Router $router) {
+            $router->get('/deconnexion', [AuthController::class, 'deconnecter']);
+            $router->get('/clients', [ClientController::class, 'index']);
+            $router->post('/clients', [ClientController::class, 'inscrire']);
+            $router->get('/clients/@id:[0-9]+', [ClientController::class, 'afficherDetail']);
+            $router->get('/clients/@id:[0-9]+/modifier', [ClientController::class, 'afficherModification']);
+            $router->post('/clients/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
+            $router->get('/inscription/client', [ClientController::class, 'afficherInscription']);
+            $router->get('/plats', [PlatController::class, 'index']);
+        }, [$connecte]);
+
+        $router->group('', function (Router $router) {
+            $router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
+            $router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
+        }, [$gestionnaire]);
     }
 }, [SecurityHeadersMiddleware::class]);
