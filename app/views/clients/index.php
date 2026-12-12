@@ -27,10 +27,15 @@
                 <tr><th>Nom</th><th style="width: 220px">Action</th></tr>
             </thead>
             <tbody>
+                <?php $peutSupprimer = in_array($_SESSION['user']['role'] ?? '', ['Gestionnaire', 'Administrateur'], true); ?>
                 <?php foreach ($clients as $client): ?>
                     <tr>
                         <td><a href="<?= $base_url ?>clients/<?= $client['id'] ?>"><?= htmlspecialchars($client['nom']) ?></a></td>
-                        <td><a class="bouton danger petit" href="<?= $base_url ?>clients/<?= $client['id'] ?>/supprimer">Supprimer</a></td>
+                        <td>
+                            <?php if ($peutSupprimer): ?>
+                                <a class="bouton danger petit" href="<?= $base_url ?>clients/<?= $client['id'] ?>/supprimer">Supprimer</a>
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
