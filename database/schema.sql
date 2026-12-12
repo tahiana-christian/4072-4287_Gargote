@@ -6,6 +6,7 @@ DROP TABLE IF EXISTS commande;
 DROP TABLE IF EXISTS etat_table_gargote;
 DROP TABLE IF EXISTS etat_plat;
 DROP TABLE IF EXISTS historique_prix_plat;
+DROP TABLE IF EXISTS etat_client;
 DROP TABLE IF EXISTS table_gargote;
 DROP TABLE IF EXISTS plat;
 DROP TABLE IF EXISTS etat;
@@ -13,7 +14,6 @@ DROP TABLE IF EXISTS categorie;
 DROP TABLE IF EXISTS client;
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS role;
-DROP TABLE IF EXISTS etat_client;
 
 
 CREATE TABLE role (

@@ -11,7 +11,8 @@ INSERT INTO role (nom_role) VALUES
 
 -- UTILISATEURS
 INSERT INTO user (login, password, email, id_role) VALUES
-    ('Admin', '$2y$10$AOKOxXVd9Y1BqnxVYu/04.4Nu3KXeBdraos5KMTm3/xp/DcljUF9W', 'admin@gmail.com', 4);
+    ('Admin', '$2y$10$AOKOxXVd9Y1BqnxVYu/04.4Nu3KXeBdraos5KMTm3/xp/DcljUF9W', 'admin@gmail.com', 4),
+    ('Gestionnaire', '$2y$10$woJiF7sQZpWQirsyOspCyuzePx5E8O70k2QQ3LFY.FmKfPDFirolS', 'gestionnaire@gmail.com', 3);
 
 
 -- CLIENTS
