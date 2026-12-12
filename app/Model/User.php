@@ -44,7 +44,9 @@ class User
     public function trouverParLogin(string $login): ?array
     {
         $user = $this->db->fetchRow(
-            'SELECT id, login, password, email, id_role FROM user WHERE login = ?',
+            'SELECT u.id, u.login, u.password, u.email, u.id_role, r.nom_role
+             FROM user u JOIN role r ON r.id = u.id_role
+             WHERE u.login = ?',
             [$login]
         );
 
