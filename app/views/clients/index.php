@@ -4,12 +4,15 @@
  * @var int $total
  * @var int $page
  * @var int $nbPages
+ * @var bool $supprime
  * @var string $base_url
  */
 ?>
 <div class="card">
-    <h1>Clients</h1>
-    <a href="<?= $base_url ?>inscription/client">Ajouter client</a>
+    <div class="titre-ligne">
+        <h1>Clients</h1>
+        <a class="bouton" href="<?= $base_url ?>inscription/client">Ajouter client</a>
+    </div>
 
     <?php if ($supprime): ?>
         <p class="alerte succes">Le client a bien été supprimé.</p>
@@ -21,13 +24,13 @@
         <p class="muted"><?= $total ?> client(s) au total</p>
         <table>
             <thead>
-                <tr><th>Nom</th><th>Action</th></tr>
+                <tr><th>Nom</th><th style="width: 220px">Action</th></tr>
             </thead>
             <tbody>
                 <?php foreach ($clients as $client): ?>
                     <tr>
                         <td><a href="<?= $base_url ?>clients/<?= $client['id'] ?>"><?= htmlspecialchars($client['nom']) ?></a></td>
-                        <td><a class="bouton" href="<?= $base_url ?>clients/<?= $client['id'] ?>/supprimer">Supprimer</a></td>
+                        <td><a class="bouton danger petit" href="<?= $base_url ?>clients/<?= $client['id'] ?>/supprimer">Supprimer</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
