@@ -215,6 +215,22 @@ class ClientController
         $this->app->render('layout', ['title' => 'Modifier un client']);
     }
 
+     /**
+     * Renvoie le client s'il existe et n'est pas déjà supprimé, sinon null.
+     *
+     * @return array<string,mixed>|null
+     */
+    private function trouverClientActif(Client $clientModel, string $id): ?array
+    {
+        $client = $clientModel->trouverParId((int) $id);
+
+        if ($client === null || (int) $client['etat_actuel'] !== 1) {
+            return null;
+        }
+
+        return $client;
+    }
+
     public function confirmerSuppression(string $id): void
     {
         $client = $this->trouverClientActif(new Client($this->db), $id);
