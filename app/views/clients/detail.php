@@ -5,7 +5,7 @@
  * @var string $base_url
  */
 ?>
-<div class="card">
+<div class="card moyenne detail">
     <?php if ($modifie): ?>
         <p class="alerte succes">Le client a bien été modifié.</p>
     <?php endif; ?>
