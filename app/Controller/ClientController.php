@@ -176,7 +176,7 @@ class ClientController
     {
         $clientModel = new Client($this->db);
 
-        if ($clientModel->trouverParId((int) $id) === null) {
+        if ($this->trouverClientActif($clientModel, $id) === null) {
             $this->app->notFound();
             return;
         }
