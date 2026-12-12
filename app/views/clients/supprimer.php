@@ -6,7 +6,7 @@
  */
 $id = (int) $client['id'];
 ?>
-<div class="card">
+<div class="card moyenne">
     <h1>Supprimer un client</h1>
 
     <?php if ($erreur !== null): ?>
@@ -19,7 +19,7 @@ $id = (int) $client['id'];
         (<?= htmlspecialchars((string) $client['telephone']) ?>) ?
     </p>
 
-    <form method="post" action="<?= $base_url ?>clients/<?= $id ?>/supprimer">
+    <form class="actions" method="post" action="<?= $base_url ?>clients/<?= $id ?>/supprimer">
         <button type="submit" class="danger">Oui, supprimer</button>
         <a href="<?= $base_url ?>clients/<?= $id ?>">Annuler</a>
     </form>
