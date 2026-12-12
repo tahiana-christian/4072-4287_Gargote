@@ -12,6 +12,7 @@ use App\Controller\AuthController;
 use App\Controller\ClientController;
 use App\Controller\HomeController;
 use App\Controller\PlatController;
+use App\Middleware\RoleMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
