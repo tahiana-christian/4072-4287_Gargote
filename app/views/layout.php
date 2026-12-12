@@ -16,69 +16,96 @@
     <title><?= htmlspecialchars($title ?? 'Flight PHP') ?></title>
     <style nonce="<?= $csp_nonce ?>">
         :root {
-            --bg: #0f1419;
-            --panel: #1a2332;
-            --text: #e7ecf3;
-            --muted: #8b9bb4;
-            --accent: #3d8bfd;
-            --border: #2a3548;
+            --fond: #f4f4f5;
+            --carte: #ffffff;
+            --texte: #18181b;
+            --doux: #71717a;
+            --bordure: #d4d4d8;
+            --bordure-champ: #a1a1aa;
+            --bouton: #3f3f46;
+            --lien: #2563eb;
+            --danger: #b91c1c;
+            --erreur: #dc2626;
         }
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+            background: var(--fond);
+            color: var(--texte);
             line-height: 1.5;
             min-height: 100vh;
         }
-        a { color: var(--accent); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        a { color: var(--lien); text-decoration: underline; }
+
+        /* En-tête */
         header {
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 1.5rem;
             display: flex;
-            gap: 1.5rem;
+            justify-content: space-between;
             align-items: center;
-            background: var(--panel);
+            height: 64px;
+            padding: 0 40px;
+            background: var(--carte);
+            border-bottom: 1px solid var(--bordure);
         }
-        header .brand { font-weight: 700; }
-        header nav { display: flex; gap: 1rem; font-size: 0.95rem; }
-        main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
+        header .brand { font-size: 22px; font-weight: 700; }
+        header nav { display: flex; gap: 8px; }
+        header nav a { padding: 6px 12px; border-radius: 6px; color: var(--texte); text-decoration: none; }
+        header nav a:hover { background: #e4e4e7; }
+
+        /* Cartes */
+        main { max-width: 1040px; margin: 0 auto; padding: 48px 20px; }
         .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
+            margin: 0 auto 1rem;
+            padding: 32px 40px;
+            background: var(--carte);
+            border: 1px solid var(--bordure);
             border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1rem;
         }
-        h1 { margin-top: 0; font-size: 1.75rem; }
-        .muted { color: var(--muted); font-size: 0.9rem; }
-        ul.posts { list-style: none; padding: 0; margin: 0; }
-        ul.posts li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
-        ul.posts li:last-child { border-bottom: none; }
-                table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); }
+        .card.etroite { max-width: 500px; }
+        .card.moyenne { max-width: 600px; }
+        h1 { margin: 0 0 24px; font-size: 28px; }
+        .titre-ligne { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .titre-ligne h1 { margin: 0; }
+        .muted { color: var(--doux); font-size: 14px; }
+        .detail p { margin: 0 0 14px; font-size: 18px; }
+
+        /* Formulaires */
+        .champ { margin-bottom: 18px; }
+        .champ label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+        .champ input { width: 100%; height: 42px; padding: 0 14px; border: 1px solid var(--bordure-champ); border-radius: 6px; background: #fafafa; font: inherit; color: inherit; }
+        .champ:has(.erreur-champ) input { border-color: var(--erreur); }
+        .champ .muted { margin: 6px 0 0; font-size: 13px; }
+        .erreur-champ { margin: 6px 0 0; color: var(--erreur); font-size: 13px; }
+        .etroite form > button { width: 100%; }
+        .actions { display: flex; align-items: center; gap: 20px; }
+
+        /* Boutons */
+        button, .bouton { display: inline-block; padding: 11px 22px; border: none; border-radius: 6px; background: var(--bouton); color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .danger { background: var(--danger); }
+        .bouton.petit { padding: 5px 16px; font-size: 13px; }
+
+        /* Messages */
+        .alerte { margin: 0 0 20px; padding: 12px 16px; border-radius: 6px; }
+        .alerte.succes { background: #dcfce7; border: 1px solid #16a34a; color: #14532d; }
+        .alerte.erreur { background: #fee2e2; border: 1px solid var(--erreur); color: #7f1d1d; }
+        .vide { padding: 40px; border: 1px dashed var(--bordure-champ); border-radius: 8px; background: #fafafa; color: var(--doux); font-style: italic; text-align: center; }
+
+        /* Tableaux et pagination */
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th { background: var(--fond); text-align: left; padding: 12px 16px; font-size: 14px; }
+        td { padding: 8px 16px; border-top: 1px solid var(--bordure); }
+        tr:last-child td { border-bottom: 1px solid var(--bordure); }
         .nombre { text-align: right; }
-        .pagination { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
-        .pagination a, .pagination .page-actuelle { padding: 0.3rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; }
-        .pagination .page-actuelle { background: var(--accent); color: #fff; font-weight: 700; }
-        .champ { margin-bottom: 1rem; }
-        .champ label { display: block; margin-bottom: 0.3rem; }
-        .champ input { width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-        button, .bouton { display: inline-block; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; }
-        button.danger { background: #c2414b; }
-        .alerte { padding: 0.75rem 1rem; border-radius: 6px; }
-        .alerte.succes { background: #12391f; border: 1px solid #2f8f4e; }
-        .alerte.erreur { background: #3d1518; border: 1px solid #c2414b; }
-        .erreur-champ { color: #ff8a93; margin: 0.3rem 0 0; font-size: 0.9rem; }
-        .vide { color: var(--muted); font-style: italic; }
-        code { background: #0b1018; padding: 0.15rem 0.4rem; border-radius: 4px; }
+        .pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .pagination a, .pagination .page-actuelle { padding: 6px 12px; border: 1px solid var(--bordure-champ); border-radius: 6px; background: var(--carte); color: var(--texte); font-size: 14px; text-decoration: none; }
+        .pagination .page-actuelle { background: var(--bouton); border-color: var(--bouton); color: #fff; font-weight: 700; }
     </style>
 </head>
 <body>
     <header>
-        <div class="brand">FlightPHP</div>
+        <div class="brand">Gargantua</div>
         <nav>
             <a href="<?= $base_url ?>">Accueil</a>
             <a href="<?= $base_url ?>clients">Clients</a>
