@@ -139,8 +139,7 @@ class ClientController
 
     public function afficherDetail(string $id): void
     {
-        $clientModel = new Client($this->db);
-        $client = $clientModel->trouverParId((int)$id);
+        $client = $this->trouverClientActif(new Client($this->db), $id);
 
         if ($client === null) {
             $this->app->notFound();
