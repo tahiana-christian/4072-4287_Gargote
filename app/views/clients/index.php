@@ -8,6 +8,7 @@
  * @var string $base_url
  */
 ?>
+<?php $peutSupprimer = in_array($_SESSION['user']['role'] ?? '', ['Gestionnaire', 'Administrateur'], true); ?>
 <div class="card">
     <div class="titre-ligne">
         <h1>Clients</h1>
