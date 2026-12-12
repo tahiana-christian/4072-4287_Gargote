@@ -27,8 +27,9 @@ Créer la base `database.sqlite` à partir des scripts `database/schema.sql` et 
 php -r '$p = new PDO(''sqlite:database.sqlite''); $p->exec(file_get_contents(''database/schema.sql'')); $p->exec(file_get_contents(''database/seed.sql''));'
 ```
 
-Pages : `/`, `/clients`, `/plats`, `/inscription`.
+Pages : `/`, `/connexion`, `/inscription`, `/clients`, `/plats`.
 
+Compte de démonstration : login `Admin`, mot de passe `Admin` (rôle Administrateur).
 ## Structure
 
 ```
