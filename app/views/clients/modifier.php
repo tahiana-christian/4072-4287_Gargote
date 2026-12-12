@@ -6,7 +6,7 @@
  * @var string $base_url
  */
 ?>
-<div class="card">
+<div class="card etroite">
     <h1>Modifier un client</h1>
 
     <?php if (isset($erreurs['general'])): ?>
@@ -41,7 +41,9 @@
             <?php endif; ?>
         </div>
 
-        <button type="submit">Enregistrer</button>
-        <a href="<?= $base_url ?>clients/<?= $id ?>">Annuler</a>
+        <div class="actions">
+            <button type="submit">Enregistrer</button>
+            <a href="<?= $base_url ?>clients/<?= $id ?>">Annuler</a>
+        </div>
     </form>
 </div>
