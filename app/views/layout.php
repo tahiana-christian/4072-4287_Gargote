@@ -108,10 +108,14 @@
         <div class="brand">Gargantua</div>
         <nav>
             <a href="<?= $base_url ?>">Accueil</a>
+
             <?php if (isset($_SESSION['user'])): ?>
-                <a href="<?= $base_url ?>clients">Clients</a>
+                <?php if (in_array($_SESSION['user']['role'] ?? '', ['Gestionnaire', 'Administrateur'], true)): ?>
+                    <a href="<?= $base_url ?>clients">Clients</a>
+                <?php endif; ?>
+
                 <a href="<?= $base_url ?>plats">Plats</a>
-                <a href="<?= $base_url ?>deconnexion">Deconnexion</a>
+                <a href="<?= $base_url ?>deconnexion">Déconnexion</a>
             <?php else: ?>
                 <a href="<?= $base_url ?>inscription">Inscription</a>
                 <a href="<?= $base_url ?>connexion">Connexion</a>
