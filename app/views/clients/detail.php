@@ -14,5 +14,10 @@
     <p>Prenom : <?= htmlspecialchars((string) $client['prenom']) ?> <br></p>
     <p>Tel : <?= htmlspecialchars((string) $client['telephone']) ?></p>
 
-    <a class="bouton" href="<?= $base_url ?>clients/<?= (int) $client['id'] ?>/modifier">Modifier</a>
+    <div class="actions">
+        <a class="bouton" href="<?= $base_url ?>clients/<?= (int) $client['id'] ?>/modifier">Modifier</a>
+        <?php if (in_array($_SESSION['user']['role'] ?? '', ['Gestionnaire', 'Administrateur'], true)): ?>
+            <a class="bouton danger" href="<?= $base_url ?>clients/<?= (int) $client['id'] ?>/supprimer">Supprimer</a>
+        <?php endif; ?>
+    </div>
 </div>
