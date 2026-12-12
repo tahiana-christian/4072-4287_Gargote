@@ -17,7 +17,11 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 
-$router->group('', function (Router $router) use ($config) {
+$visiteur = new RoleMiddleware($app, ['Visiteur']);
+$connecte = new RoleMiddleware($app, ['Utilisateur', 'Gestionnaire', 'Administrateur']);
+$gestionnaire = new RoleMiddleware($app, ['Gestionnaire', 'Administrateur']);
+
+$router->group('', function (Router $router) use ($config, $visiteur, $connecte, $gestionnaire) {
     $router->get('/', [HomeController::class, 'index']);
 
     // Ces pages ont besoin de la base de données.
