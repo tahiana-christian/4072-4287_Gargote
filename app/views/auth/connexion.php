@@ -7,7 +7,7 @@
  * @var string $base_url
  */
 ?>
-<div class="card">
+<div class="card etroite">
     <h1>Connexion</h1>
 
     <?php if (!empty($erreur)): ?>
