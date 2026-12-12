@@ -158,7 +158,7 @@ class ClientController
 
     public function afficherModification(string $id): void
     {
-        $client = (new Client($this->db))->trouverParId((int) $id);
+        $client = $this->trouverClientActif(new Client($this->db), $id);
 
         if ($client === null) {
             $this->app->notFound();
