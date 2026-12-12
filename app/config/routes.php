@@ -20,8 +20,9 @@ use flight\net\Router;
 $visiteur = new RoleMiddleware($app, ['Visiteur']);
 $connecte = new RoleMiddleware($app, ['Utilisateur', 'Gestionnaire', 'Administrateur']);
 $gestionnaire = new RoleMiddleware($app, ['Gestionnaire', 'Administrateur']);
+$administrateur = new RoleMiddleware($app, ['Administrateur']);
 
-$router->group('', function (Router $router) use ($config, $visiteur, $connecte, $gestionnaire) {
+$router->group('', function (Router $router) use ($config, $visiteur, $connecte, $gestionnaire, $administrateur) {
     $router->get('/', [HomeController::class, 'index']);
 
     // Ces pages ont besoin de la base de données.
@@ -41,13 +42,16 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
         $router->group('', function (Router $router) {
             $router->get('/clients', [ClientController::class, 'index']);
             $router->post('/clients', [ClientController::class, 'inscrire']);
+            
             $router->get('/clients/@id:[0-9]+', [ClientController::class, 'afficherDetail']);
             $router->get('/clients/@id:[0-9]+/modifier', [ClientController::class, 'afficherModification']);
             $router->post('/clients/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
             $router->get('/inscription/client', [ClientController::class, 'afficherInscription']);
+        }, [$gestionnaire]);
 
+        $router->group('', function (Router $router) {
             $router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
             $router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
-        }, [$gestionnaire]);
+        }, [$administrateur]);
     }
 }, [SecurityHeadersMiddleware::class]);
