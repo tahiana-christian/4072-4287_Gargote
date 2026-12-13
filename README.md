@@ -29,7 +29,13 @@ php -r '$p = new PDO(''sqlite:database.sqlite''); $p->exec(file_get_contents(''d
 
 Pages : `/`, `/connexion`, `/inscription`, `/clients`, `/plats`.
 
-Compte de démonstration : login `Admin`, mot de passe `Admin` (rôle Administrateur).
+| Login | Mot de passe | Rôle |
+|---|---|---|
+| `Admin` | `Admin` | Administrateur |
+| `Gestionnaire` | `gestionnaire` | Gestionnaire |
+| `Serveur1` | `Serveur1` | Utilisateur (propriétaire de la commande n° 1) |
+| `Serveur2` | `Serveur2` | Utilisateur (propriétaire de la commande n° 2) |
+
 ## Structure
 
 ```
