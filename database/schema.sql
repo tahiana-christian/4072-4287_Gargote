@@ -92,8 +92,9 @@ CREATE TABLE commande (
     date_commande       TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     id_table_gargote    INTEGER NOT NULL REFERENCES table_gargote(id),
     id_client           INTEGER NOT NULL REFERENCES client(id),
-    statut              TEXT    NOT NULL,
-    total               NUMERIC NOT NULL DEFAULT 0
+    id_user             INTEGER NOT NULL REFERENCES user(id),
+    id_etat_actuel      INTEGER NOT NULL REFERENCES etat(id),
+    total               NUMERIC NOT NULL DEFAULT 0 CHECK (total >= 0)
 );
 
 CREATE TABLE etat_commande (
