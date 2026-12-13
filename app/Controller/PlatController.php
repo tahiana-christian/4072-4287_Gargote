@@ -76,4 +76,62 @@ class PlatController
 
         $this->app->render('layout', ['title' => 'Ajouter un plat']);
     }
+
+    /**
+     * @return array<string,string>
+     */
+    private function lireSaisie(): array
+    {
+        $data = $this->app->request()->data;
+
+        return [
+            'nom_plat' => trim((string) $data->nom_plat),
+            'prix' => trim((string) $data->prix),
+            'id_categorie' => trim((string) $data->id_categorie),
+        ];
+    }
+
+    /**
+     * @param array<string,string> $saisie
+     * @return array<string,string>
+     */
+    private function valider(array $saisie): array
+    {
+        $erreurs = [];
+
+        if ($saisie['nom_plat'] === '') {
+            $erreurs['nom_plat'] = 'Le nom du plat est obligatoire.';
+        }
+
+        if ($saisie['prix'] === '' || !is_numeric($saisie['prix'])) {
+            $erreurs['prix'] = 'Veuillez saisir un prix valide.';
+        } elseif ((float) $saisie['prix'] <= 0) {
+            $erreurs['prix'] = 'Le prix doit être supérieur à 0.';
+        }
+
+        return $erreurs;
+    }
+
+    public function ajouter(): void
+    {
+        $saisie = $this->lireSaisie();
+        $erreurs = $this->valider($saisie);
+
+        if ($erreurs !== []) {
+            $this->afficherFormulaire($erreurs, $saisie);
+            return;
+        }
+
+        $plat = new Plat($this->db);
+
+        try {
+            $plat->creer($saisie['nom_plat'], (float) $saisie['prix'], (int) $saisie['id_categorie']);
+        } catch (Throwable $e) {
+            Debugger::log($e);
+            $this->afficherFormulaire(['general' => "L'ajout du plat n'a pas pu aboutir."], $saisie);
+            return;
+        }
+
+        $this->app->redirect('/ajout/plat?succes=1');
+    }
 }
