@@ -34,7 +34,6 @@ CREATE TABLE client (
     nom         TEXT NOT NULL,
     prenom      TEXT,
     telephone   TEXT UNIQUE,
-    etat_actuel INTEGER NOT NULL,
     deleted_at  TEXT
 );
 
