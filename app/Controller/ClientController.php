@@ -223,7 +223,23 @@ class ClientController
     {
         $client = $clientModel->trouverParId((int) $id);
 
-        if ($client === null || (int) $client['etat_actuel'] !== 1) {
+        if ($client === null || $client['deleted_at'] !== null) {
+            return null;
+        }
+
+        return $client;
+    }
+
+    /**
+     * Renvoie le client seulement s'il a déjà été supprimé logiquement, sinon null.
+     *
+     * @return array<string,mixed>|null
+     */
+    private function trouverClientSupprime(Client $clientModel, string $id): ?array
+    {
+        $client = $clientModel->trouverParId((int) $id);
+
+        if ($client === null || $client['deleted_at'] === null) {
             return null;
         }
 
