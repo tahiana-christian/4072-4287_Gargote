@@ -144,8 +144,9 @@ class Commande
     {
         $this->db->transaction(function () use ($idCommande, $idPlat, $quantite) {
             $this->db->runQuery(
-                'INSERT INTO commande_ligne (id_commande, id_plat, quantite, prix_unitaire) VALUES (?, ?, ?, ?)',
-                [$idCommande, $idPlat, $quantite, $data->prix]
+                'INSERT INTO commande_ligne (id_commande, id_plat, quantite, prix_unitaire)
+                SELECT ?, id, ?, prix FROM plat WHERE id = ?',
+                [$idCommande, $quantite, $idPlat]
             );
             $this->recalculerTotal($idCommande);
         });
