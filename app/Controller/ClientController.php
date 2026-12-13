@@ -269,7 +269,7 @@ class ClientController
         }
 
         try {
-            $clientModel->modifierEtatClient((int) $id);
+            $clientModel->supprimer((int) $id);
         } catch (Throwable $e) {
             Debugger::log($e);
             $this->afficherConfirmation($client, "La suppression n'a pas pu aboutir. Réessayez plus tard.");
@@ -291,10 +291,94 @@ class ClientController
         $this->app->render('layout', ['title' => 'Supprimer un client']);
     }
 
+    public function indexSupprimes(): void
+    {
+        $client = new Client($this->db);
+
+        // ===== DÉBUT : PAGINATION =====
+        $total = $client->compterSupprimes();
+        $nbPages = max(1, (int) ceil($total / self::PAR_PAGE));
+
+        $page = (int) ($this->app->request()->query->page ?? 1);
+        $page = min(max($page, 1), $nbPages);
+
+        $offset = ($page - 1) * self::PAR_PAGE;
+        // ===== FIN : PAGINATION =====
+
+        $this->app->render('clients/supprimes', [
+            'clients' => $client->listerSupprimesPage(self::PAR_PAGE, $offset),
+            'total' => $total,
+            'page' => $page,
+            'nbPages' => $nbPages,
+            'efface' => $this->app->request()->query->efface === '1',
+        ], 'content');
+        $this->app->render('layout', ['title' => 'Clients supprimés']);
+    }
+
+    public function confirmerSuppressionDefinitive(string $id): void
+    {
+        $clientModel = new Client($this->db);
+        $client = $this->trouverClientSupprime($clientModel, $id);
+
+        if ($client === null) {
+            $this->app->notFound();
+            return;
+        }
+
+        $this->afficherConfirmationDefinitive($client, $this->messageBlocage($clientModel, $client));
+    }
+
     public function supprimerDefinitivement(string $id): void
     {
         $clientModel = new Client($this->db);
-        $clientModel->supprimerDefinitivement((int) $id);
+        $client = $this->trouverClientSupprime($clientModel, $id);
+
+        if ($client === null) {
+            $this->app->notFound();
+            return;
+        }
+
+        // Règle des données liées : blocage si le client a des commandes.
+        $blocage = $this->messageBlocage($clientModel, $client);
+        if ($blocage !== null) {
+            $this->afficherConfirmationDefinitive($client, $blocage);
+            return;
+        }
+
+        try {
+            $clientModel->supprimerDefinitivement((int) $id);
+        } catch (Throwable $e) {
+            Debugger::log($e);
+            $this->afficherConfirmationDefinitive($client, "La suppression définitive n'a pas pu aboutir. Réessayez plus tard.");
+            return;
+        }
+
         $this->app->redirect('/clients/supprimes?efface=1');
+    }
+
+    /**
+     * Un client lié à des commandes ne peut pas être effacé : les commandes doivent garder leur client.
+     *
+     * @param array<string,mixed> $client
+     */
+    private function messageBlocage(Client $clientModel, array $client): ?string
+    {
+        if ($clientModel->aDesCommandes((int) $client['id'])) {
+            return 'Ce client a des commandes : il ne peut pas être supprimé définitivement.';
+        }
+
+        return null;
+    }
+
+    /**
+     * @param array<string,mixed> $client
+     */
+    private function afficherConfirmationDefinitive(array $client, ?string $erreur): void
+    {
+        $this->app->render('clients/supprimer-definitivement', [
+            'client' => $client,
+            'erreur' => $erreur,
+        ], 'content');
+        $this->app->render('layout', ['title' => 'Supprimer définitivement un client']);
     }
 }
