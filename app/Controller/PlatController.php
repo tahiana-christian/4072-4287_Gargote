@@ -111,6 +111,11 @@ class PlatController
             $erreurs['prix'] = 'Le prix doit être supérieur à 0.';
         }
 
+        $plat = new Plat($this->db);
+        if (!ctype_digit($saisie['id_categorie']) || !$plat->categorieExiste((int) $saisie['id_categorie'])) {
+            $erreurs['id_categorie'] = 'Veuillez choisir une catégorie valide.';
+        }
+
         return $erreurs;
     }
 
