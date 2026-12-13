@@ -10,6 +10,7 @@
 
 use App\Controller\AuthController;
 use App\Controller\ClientController;
+use App\Controller\CommandeController;
 use App\Controller\HomeController;
 use App\Controller\PlatController;
 use App\Middleware\RoleMiddleware;
@@ -38,9 +39,15 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->get('/deconnexion', [AuthController::class, 'deconnecter']);
             $router->get('/plats', [PlatController::class, 'index']);
 
+            $router->get('/commandes', [CommandeController::class, 'index']);
             $router->get('/commandes/nouvelle', [CommandeController::class, 'afficherCreation']);
             $router->post('/commandes', [CommandeController::class, 'creer']);
             $router->get('/commandes/@id:[0-9]+', [CommandeController::class, 'afficherDetail']);
+            $router->post('/commandes/@id:[0-9]+/lignes', [CommandeController::class, 'ajouterLigne']);
+            $router->post('/commandes/@id:[0-9]+/lignes/@idLigne:[0-9]+/modifier', [CommandeController::class, 'modifierLigne']);
+            $router->post('/commandes/@id:[0-9]+/lignes/@idLigne:[0-9]+/supprimer', [CommandeController::class, 'supprimerLigne']);
+            $router->post('/commandes/@id:[0-9]+/valider', [CommandeController::class, 'valider']);
+            $router->post('/commandes/@id:[0-9]+/livrer', [CommandeController::class, 'livrer']);
         }, [$connecte]);
 
         $router->group('', function (Router $router) {
@@ -52,7 +59,6 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->post('/clients/@id:[0-9]+/modifier', [ClientController::class, 'modifier']);
             $router->get('/inscription/client', [ClientController::class, 'afficherInscription']);
 
-            $router->get('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
             $router->get('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'confirmerAnnulation']);
             $router->post('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
 
