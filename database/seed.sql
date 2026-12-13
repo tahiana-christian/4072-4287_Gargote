@@ -13,6 +13,8 @@ INSERT INTO role (nom_role) VALUES
 INSERT INTO user (login, password, email, id_role) VALUES
     ('Admin', '$2y$10$AOKOxXVd9Y1BqnxVYu/04.4Nu3KXeBdraos5KMTm3/xp/DcljUF9W', 'admin@gmail.com', 4),
     ('Gestionnaire', '$2y$10$woJiF7sQZpWQirsyOspCyuzePx5E8O70k2QQ3LFY.FmKfPDFirolS', 'gestionnaire@gmail.com', 3);
+    ('Serveur1', '$2y$10$IVgCPYmIv/uLH1uNuglW..HVFYvJ6kl/AB4Er9dxKcdqXP1MPTfhi', 'serveur1@gmail.com', 2),
+    ('Serveur2', '$2y$10$2NXO4rwQ5wmmwLCiFZc3fewgLq2sMOj9c8UwtoseebpHlsaZc/xli', 'serveur2@gmail.com', 2);
 
 
 -- CLIENTS
@@ -74,7 +76,10 @@ INSERT INTO etat (nom_etat) VALUES
     ('Servie'),
     ('Annulée'),
     ('Actif'),
-    ('Supprimé');
+    ('Supprimé'),
+    ('Brouillon'),
+    ('Validée'),
+    ('Livrée');
 
 
 -- ETAT DES TABLES
@@ -87,15 +92,16 @@ INSERT INTO etat_table_gargote (id_etat, id_table_gargote) VALUES
 
 
 -- COMMANDES
-INSERT INTO commande (date_commande, id_table_gargote) VALUES
-    (datetime('now', '-2 hours'), 3),
-    (datetime('now', '-1 hour'),  1);
+INSERT INTO commande (date_commande, id_table_gargote, id_client, id_user, id_etat_actuel, total) VALUES
+    (datetime('now', '-2 hours'), 3, 1, 3, 12, 20500),
+    (datetime('now', '-1 hour'),  1, 2, 4, 11, 2000);
 
 
 -- ETATS DES COMMANDES
 INSERT INTO etat_commande (id_etat, id_commande) VALUES
-    (5, 1),
-    (3, 2);
+    (11, 1),
+    (12, 1),
+    (11, 2);
 
 
 -- LIGNES DE COMMANDES
