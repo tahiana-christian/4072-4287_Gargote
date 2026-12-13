@@ -49,4 +49,31 @@ class PlatController
         ], 'content');
         $this->app->render('layout', ['title' => 'Plats']);
     }
+
+    public function afficherAjout(): void
+    {
+        $this->afficherFormulaire([], [
+            'nom_plat' => '',
+            'prix' => '',
+            'id_categorie' => '',
+        ]);
+    }
+
+    /**
+     * @param array<string,string> $erreurs
+     * @param array<string,string> $saisie
+     */
+    private function afficherFormulaire(array $erreurs, array $saisie): void
+    {
+        $plat = new Plat($this->db);
+
+        $this->app->render('plats/ajouter', [
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+            'succes' => $this->app->request()->query->succes === '1',
+            'categories' => $plat->listerCategorie(),
+        ], 'content');
+
+        $this->app->render('layout', ['title' => 'Ajouter un plat']);
+    }
 }
