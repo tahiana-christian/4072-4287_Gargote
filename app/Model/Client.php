@@ -97,6 +97,11 @@ class Client
         return $etat === null ? null : $etat->getData();
     }
 
+    public function supprimer(int $id): void
+    {
+        $this->db->runQuery('DELETE FROM client WHERE id = ?', [$id]);
+    }
+
     public function modifierEtatClient(int $id): void
     {
 
