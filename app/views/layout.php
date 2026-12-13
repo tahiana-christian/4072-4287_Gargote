@@ -74,8 +74,8 @@
         /* Formulaires */
         .champ { margin-bottom: 18px; }
         .champ label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
-        .champ input { width: 100%; height: 42px; padding: 0 14px; border: 1px solid var(--bordure-champ); border-radius: 6px; background: #fafafa; font: inherit; color: inherit; }
-        .champ:has(.erreur-champ) input { border-color: var(--erreur); }
+        .champ input, .champ select { width: 100%; height: 42px; padding: 0 14px; border: 1px solid var(--bordure-champ); border-radius: 6px; background: #fafafa; font: inherit; color: inherit; }
+        .champ:has(.erreur-champ) input, .champ:has(.erreur-champ) select { border-color: var(--erreur); }
         .champ .muted { margin: 6px 0 0; font-size: 13px; }
         .erreur-champ { margin: 6px 0 0; color: var(--erreur); font-size: 13px; }
         .etroite form > button { width: 100%; }
@@ -85,6 +85,16 @@
         button, .bouton { display: inline-block; padding: 11px 22px; border: none; border-radius: 6px; background: var(--bouton); color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
         .danger { background: var(--danger); }
         .bouton.petit { padding: 5px 16px; font-size: 13px; }
+        button:disabled { opacity: 0.6; cursor: wait; }
+
+        /* Commandes */
+        h2 { margin: 28px 0 8px; font-size: 20px; }
+        .infos p { margin: 0 0 6px; }
+        .form-ligne { display: flex; align-items: center; gap: 8px; }
+        .form-ligne input { width: 70px; height: 32px; padding: 0 8px; border: 1px solid var(--bordure-champ); border-radius: 6px; font: inherit; }
+        .form-ajout { max-width: 420px; }
+        .total { margin: 16px 0 0; font-size: 20px; font-weight: 700; text-align: right; }
+        .actions-commande { margin-top: 28px; }
 
         /* Messages */
         .alerte { margin: 0 0 20px; padding: 12px 16px; border-radius: 6px; }
@@ -114,6 +124,7 @@
                     <a href="<?= $base_url ?>clients">Clients</a>
                 <?php endif; ?>
 
+                <a href="<?= $base_url ?>commandes">Commandes</a>
                 <a href="<?= $base_url ?>plats">Plats</a>
                 <a href="<?= $base_url ?>deconnexion">Déconnexion</a>
             <?php else: ?>
