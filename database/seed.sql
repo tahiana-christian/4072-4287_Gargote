@@ -94,6 +94,11 @@ INSERT INTO etat_table_gargote (id_etat, id_table_gargote) VALUES
     (1, 5);
 
 
+-- ETAT DES CLIENTS (historique : 10 = Supprimé)
+INSERT INTO etat_client (date, id_etat, id_client) VALUES
+    (datetime('now', '-1 day'), 10, 13);
+    
+
 -- COMMANDES
 INSERT INTO commande (date_commande, id_table_gargote, id_client, id_user, id_etat_actuel, total) VALUES
     (datetime('now', '-2 hours'), 3, 1, 3, 12, 20500),
