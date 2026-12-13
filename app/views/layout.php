@@ -125,5 +125,22 @@
     <main>
         <?= $content ?>
     </main>
+
+    <script nonce="<?= $csp_nonce ?>">
+        // Évite le double envoi : le bouton est désactivé dès que le formulaire part.
+        document.addEventListener('submit', function (event) {
+            const bouton = event.target.querySelector('button[type="submit"]');
+            if (bouton) {
+                bouton.disabled = true;
+            }
+        });
+
+        // Si on revient sur la page avec « retour », les boutons sont réactivés.
+        window.addEventListener('pageshow', function () {
+            document.querySelectorAll('button[type="submit"]').forEach(function (bouton) {
+                bouton.disabled = false;
+            });
+        });
+    </script>
 </body>
 </html>
