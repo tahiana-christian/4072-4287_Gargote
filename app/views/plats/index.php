@@ -9,6 +9,7 @@
 ?>
 <div class="card">
     <h1>Plats</h1>
+    <a class="bouton" href="<?= $base_url ?>ajout/plat">Ajouter plat</a>
 
     <?php if ($total === 0): ?>
         <p class="vide">Aucun plat enregistré pour le moment.</p>
