@@ -37,6 +37,9 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
         $router->group('', function (Router $router) {
             $router->get('/deconnexion', [AuthController::class, 'deconnecter']);
             $router->get('/plats', [PlatController::class, 'index']);
+
+            $router->get('/commandes/@id', [CommandeController::class, 'afficherDetail']);
+            $router->get('/commandes/nouvelle', [CommandeController::class, 'afficherCreation']);
         }, [$connecte]);
 
         $router->group('', function (Router $router) {
@@ -51,7 +54,7 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->get('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
             $router->get('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'confirmerAnnulation']);
             $router->post('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
-            
+
             $router->post('/plats', [PlatController::class, 'ajouter']);
             $router->get('/ajout/plat', [PlatController::class, 'afficherAjout']);
         }, [$gestionnaire]);
