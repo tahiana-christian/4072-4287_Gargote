@@ -70,6 +70,7 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
             $router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
             $router->get('/clients/supprimes', [ClientController::class, 'indexSupprimes']);
+            $router->get('/clients/@id:[0-9]+/supprimer-definitivement', [ClientController::class, 'confirmerSuppressionDefinitive']);
             $router->post('/clients/@id:[0-9]+/supprimer-definitivement', [ClientController::class, 'supprimerDefinitivement']);
         }, [$administrateur]);
     }
