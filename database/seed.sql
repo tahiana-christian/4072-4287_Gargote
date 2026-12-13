@@ -105,8 +105,7 @@ INSERT INTO etat_commande (id_etat, id_commande) VALUES
 
 
 -- LIGNES DE COMMANDES
-INSERT INTO commande_ligne
-    (id_commande, id_plat, quantite, prix_unitaire) VALUES
+INSERT INTO commande_ligne (id_commande, id_plat, quantite, prix_unitaire) VALUES
     (1, 1, 1, 2000),
     (1, 2, 2, 8000),
     (1, 3, 1, 2500),
