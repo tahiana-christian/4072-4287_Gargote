@@ -179,7 +179,15 @@ class Commande
      */
     public function changerEtat(int $idCommande, string $nomEtat): void
     {
-        $this->db->runQuery('UPDATE commande SET id_etat_actuel = ? WHERE id = ?', [$this->idEtat($nomEtat), $idCommande]);
+        $this->db->transaction(function () use ($idCommande, $nomEtat) {
+            $idEtat = $this->idEtat($nomEtat);
+
+            $this->db->runQuery('UPDATE commande SET id_etat_actuel = ? WHERE id = ?', [$idEtat, $idCommande]);
+            $this->db->runQuery(
+                'INSERT INTO etat_commande (id_etat, id_commande) VALUES (?, ?)',
+                [$idEtat, $idCommande]
+            );
+        });
     }
 
     /**
