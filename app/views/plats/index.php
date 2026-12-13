@@ -9,7 +9,9 @@
 ?>
 <div class="card">
     <h1>Plats</h1>
-    <a class="bouton" href="<?= $base_url ?>ajout/plat">Ajouter plat</a>
+    <?php if (in_array($_SESSION['user']['role'] ?? '', ['Gestionnaire', 'Administrateur'], true)): ?>
+        <a class="bouton" href="<?= $base_url ?>ajout/plat">Ajouter plat</a>
+    <?php endif; ?>
 
     <?php if ($total === 0): ?>
         <p class="vide">Aucun plat enregistré pour le moment.</p>
