@@ -38,6 +38,11 @@ class Client
         );
     }
 
+    public function listerSupprimes(): array
+    {
+        return $this->db->fetchAll('SELECT id, nom, prenom, telephone, deleted_at FROM client WHERE deleted_at IS NOT NULL');
+    }
+
     
     // ===== FIN : REQUÊTE AVEC PAGINATION =====
 
