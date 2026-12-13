@@ -97,9 +97,19 @@ class Client
         return $etat === null ? null : $etat->getData();
     }
 
+    /**
+     * Suppression logique : la ligne reste en base, on note seulement la date de suppression.
+     * L'historique etat_client garde aussi une trace « Supprimé ».
+     */
     public function supprimer(int $id): void
     {
-        $this->db->runQuery('DELETE FROM client WHERE id = ?', [$id]);
+        $this->db->transaction(function () use ($id) {
+            $this->db->runQuery('UPDATE client SET deleted_at = CURRENT_TIMESTAMP WHERE id = ?', [$id]);
+            $this->db->runQuery(
+                "INSERT INTO etat_client (id_etat, id_client) SELECT id, ? FROM etat WHERE nom_etat = 'Supprimé'",
+                [$id]
+            );
+        });
     }
 
     public function modifierEtatClient(int $id): void
