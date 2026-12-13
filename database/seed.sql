@@ -32,6 +32,9 @@ INSERT INTO client (nom, prenom, telephone) VALUES
     ('Rakotobe',    'Fara',     '0340000011'),
     ('Ratsimba',    'Zo',       '0340000012');
 
+-- Un client déjà supprimé (suppression logique), pour tester la liste des clients supprimés
+INSERT INTO client (nom, prenom, telephone, deleted_at) VALUES
+    ('Rabary',      'Soa',      '0340000013', datetime('now', '-1 day'));
 
 -- CATEGORIES
 INSERT INTO categorie (nom_categorie) VALUES
