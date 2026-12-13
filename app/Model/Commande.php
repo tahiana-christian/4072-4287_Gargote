@@ -23,9 +23,12 @@ class Commande
      * $idUser = null : toutes les commandes (gestionnaire).
      * $idUser = un id : seulement les commandes de cet utilisateur.
      */
-    public function compter(): int
+    public function compter(?int $idUser): int
     {
-        return (int) $this->db->fetchField('SELECT COUNT(*) FROM commande');
+        return (int) $this->db->fetchField(
+            'SELECT COUNT(*) FROM commande WHERE (? IS NULL OR id_user = ?)',
+            [$idUser, $idUser]
+        );
     }
 
     /**
