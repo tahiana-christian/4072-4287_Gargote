@@ -14,6 +14,8 @@
         <a class="bouton" href="<?= $base_url ?>inscription/client">Ajouter client</a>
     </div>
 
+    <p><a href="<?= $base_url ?>clients/supprimes">Voir les clients supprimés</a></p>
+
     <?php if ($supprime): ?>
         <p class="alerte succes">Le client a bien été supprimé.</p>
     <?php endif; ?>
