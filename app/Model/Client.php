@@ -29,9 +29,9 @@ class Client
     public function listerPage(int $limite, int $offset): array
     {
         return $this->db->fetchAll(
-            'SELECT id, nom, prenom, telephone, etat_actuel
+            'SELECT id, nom, prenom, telephone
              FROM client
-             WHERE etat_actuel = 1
+             WHERE deleted_at IS NULL
              ORDER BY nom, prenom
              LIMIT ? OFFSET ?',
             [$limite, $offset]
@@ -52,15 +52,14 @@ class Client
     {
         return $this->db->fetchAll(
             'SELECT id, nom, prenom, telephone, deleted_at
-            FROM client
-            WHERE deleted_at IS NOT NULL
-            ORDER BY deleted_at DESC
-            LIMIT ? OFFSET ?',
+             FROM client
+             WHERE deleted_at IS NOT NULL
+             ORDER BY deleted_at DESC
+             LIMIT ? OFFSET ?',
             [$limite, $offset]
         );
     }
 
-    
     // ===== FIN : REQUÊTE AVEC PAGINATION =====
 
     /**
@@ -71,7 +70,7 @@ class Client
     public function listerActifs(): array
     {
         return $this->db->fetchAll(
-            'SELECT id, nom, prenom FROM client WHERE etat_actuel = 1 ORDER BY nom, prenom'
+            'SELECT id, nom, prenom FROM client WHERE deleted_at IS NULL ORDER BY nom, prenom'
         );
     }
 
@@ -86,7 +85,7 @@ class Client
     public function creer(string $nom, string $prenom, string $telephone): void
     {
         $this->db->runQuery(
-            'INSERT INTO client (nom, prenom, telephone, etat_actuel) VALUES (?, ?, ?, 1)',
+            'INSERT INTO client (nom, prenom, telephone) VALUES (?, ?, ?)',
             [$nom, $prenom, $telephone]
         );
     }
@@ -102,21 +101,11 @@ class Client
     public function trouverParId(int $id): ?array
     {
         $client = $this->db->fetchRow(
-            'SELECT id, nom, prenom, telephone, etat_actuel FROM client WHERE id = ?',
+            'SELECT id, nom, prenom, telephone, deleted_at FROM client WHERE id = ?',
             [$id]
         );
 
         return $client === null ? null : $client->getData();
-    }
-
-    public function trouverEtatParId(string $nomEtat): ?array
-    {
-        $etat = $this->db->fetchRow(
-            'SELECT id FROM etat WHERE nom_etat = ?',
-            [$nomEtat]
-        );
-
-        return $etat === null ? null : $etat->getData();
     }
 
     public function aDesCommandes(int $id): bool
@@ -149,27 +138,5 @@ class Client
             $this->db->runQuery('DELETE FROM etat_client WHERE id_client = ?', [$id]);
             $this->db->runQuery('DELETE FROM client WHERE id = ? AND deleted_at IS NOT NULL', [$id]);
         });
-    }
-
-    public function modifierEtatClient(int $id): void
-    {
-
-        $clientActu = $this->trouverParId($id);
-        $etatActu = $clientActu['etat_actuel'];
-
-        $etat = $etatActu == 1 ? 0 : 1;
-        $nomEtat = $etatActu == 1 ? 'Supprimé' : 'Actif';
-        $newEtat = $this->trouverEtatParId($nomEtat);
-        $idEtat = $newEtat['id'];
-
-        $this->db->runQuery(
-            'INSERT INTO etat_client (id_etat, id_client) VALUES (?, ?)',
-            [$idEtat, $id]
-        );
-
-        $this->db->runQuery(
-            'UPDATE client SET etat_actuel = ? WHERE id = ?',
-            [$etat, $id]
-        );
     }
 }
