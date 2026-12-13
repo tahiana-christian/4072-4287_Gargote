@@ -59,4 +59,14 @@ class Plat
             [$nom_plat, $prix, $id_categorie]
         );
     }
+
+    public function listerTous(): array
+    {
+        return $this->db->fetchAll('SELECT id, nom_plat, prix FROM plat ORDER BY nom_plat');
+    }
+
+    public function existe(int $id): bool
+    {
+        return (int) $this->db->fetchField('SELECT COUNT(*) FROM plat WHERE id = ?', [$id]) > 0;
+    }
 }
