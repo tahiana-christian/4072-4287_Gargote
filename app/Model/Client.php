@@ -119,6 +119,11 @@ class Client
         return $etat === null ? null : $etat->getData();
     }
 
+    public function aDesCommandes(int $id): bool
+    {
+        return (int) $this->db->fetchField('SELECT COUNT(*) FROM commande WHERE id_client = ?', [$id]) > 0;
+    }
+
     /**
      * Suppression logique : la ligne reste en base, on note seulement la date de suppression.
      * L'historique etat_client garde aussi une trace « Supprimé ».
@@ -134,9 +139,16 @@ class Client
         });
     }
 
+    /**
+     * Suppression définitive : efface le client et son historique d'états.
+     * Le contrôleur vérifie avant qu'il n'a aucune commande.
+     */
     public function supprimerDefinitivement(int $id): void
     {
-        $this->db->runQuery('DELETE FROM client WHERE id = ?', [$id]);
+        $this->db->transaction(function () use ($id) {
+            $this->db->runQuery('DELETE FROM etat_client WHERE id_client = ?', [$id]);
+            $this->db->runQuery('DELETE FROM client WHERE id = ? AND deleted_at IS NOT NULL', [$id]);
+        });
     }
 
     public function modifierEtatClient(int $id): void
