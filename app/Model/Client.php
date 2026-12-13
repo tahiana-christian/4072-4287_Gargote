@@ -43,6 +43,11 @@ class Client
         return (int) $this->db->fetchField('SELECT COUNT(*) FROM client WHERE deleted_at IS NOT NULL');
     }
 
+    /**
+     * Clients supprimés logiquement, les plus récents d'abord.
+     *
+     * @return array<int,mixed>
+     */
     public function listerSupprimesPage(int $limite, int $offset): array
     {
         return $this->db->fetchAll(
@@ -127,6 +132,11 @@ class Client
                 [$id]
             );
         });
+    }
+
+    public function supprimerDefinitivement(int $id): void
+    {
+        $this->db->runQuery('DELETE FROM client WHERE id = ?', [$id]);
     }
 
     public function modifierEtatClient(int $id): void
