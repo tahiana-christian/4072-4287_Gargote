@@ -41,6 +41,18 @@ class Client
     
     // ===== FIN : REQUÊTE AVEC PAGINATION =====
 
+    /**
+     * Tous les clients actifs, pour la liste déroulante d'une commande.
+     *
+     * @return array<int,mixed>
+     */
+    public function listerActifs(): array
+    {
+        return $this->db->fetchAll(
+            'SELECT id, nom, prenom FROM client WHERE etat_actuel = 1 ORDER BY nom, prenom'
+        );
+    }
+
     public function telephoneExiste(string $telephone, int $saufId = 0): bool
     {
         return (int) $this->db->fetchField(
