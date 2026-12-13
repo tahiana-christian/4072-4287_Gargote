@@ -90,7 +90,10 @@ CREATE TABLE etat_table_gargote (
 CREATE TABLE commande (
     id                  INTEGER PRIMARY KEY,
     date_commande       TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    id_table_gargote    INTEGER NOT NULL REFERENCES table_gargote(id)
+    id_table_gargote    INTEGER NOT NULL REFERENCES table_gargote(id),
+    id_client           INTEGER NOT NULL REFERENCES client(id),
+    statut              TEXT    NOT NULL,
+    total               NUMERIC NOT NULL DEFAULT 0
 );
 
 CREATE TABLE etat_commande (
