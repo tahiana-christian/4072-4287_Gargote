@@ -186,4 +186,20 @@ class AuthController
 
         $this->app->redirect('/connexion');
     }
+
+    public function profil(): void
+    {
+        if (empty($_SESSION['user'])) {
+            $this->app->redirect('/connexion');
+            return;
+        }
+
+        $this->app->render('auth/profil', [
+            'utilisateur' => $_SESSION['user'],
+        ], 'content');
+
+        $this->app->render('layout', [
+            'title' => 'Mon profil',
+        ]);
+    }
 }
