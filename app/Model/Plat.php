@@ -18,23 +18,16 @@ class Plat
 
     // ===== DÉBUT : REQUÊTE AVEC PAGINATION =====
 
-    public function compter(): int
-    {
-        return (int) $this->db->fetchField('SELECT COUNT(*) FROM plat');
-    }
-
     /**
      * @return array<int,mixed>
      */
-    public function listerPage(int $limite, int $offset): array
+    public function lister(): array
     {
         return $this->db->fetchAll(
-            'SELECT plat.id, plat.nom_plat, plat.prix, categorie.nom_categorie
-             FROM plat
-             JOIN categorie ON categorie.id = plat.id_categorie
-             ORDER BY plat.nom_plat
-             LIMIT ? OFFSET ?',
-            [$limite, $offset]
+            'SELECT plat.id, plat.nom_plat, plat.prix,
+                    plat.id_categorie, categorie.nom_categorie
+            FROM plat
+            JOIN categorie ON categorie.id = plat.id_categorie'
         );
     }
 
