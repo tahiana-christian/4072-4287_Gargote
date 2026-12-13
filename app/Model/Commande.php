@@ -118,10 +118,22 @@ class Commande
      */
     public function creer(int $idClient, int $idTable, int $idUser): int
     {
-        $this->db->runQuery('INSERT INTO commande (...) VALUES (?, ?, ?, ?)', [...]);
-        $idCommande = (int) $this->db->fetchField('SELECT MAX(id) FROM commande');
-        $this->db->runQuery('INSERT INTO etat_commande (id_etat, id_commande) VALUES (?, ?)', [$idBrouillon, $idCommande]);
-        return $idCommande;
+        return $this->db->transaction(function () use ($idClient, $idTable, $idUser) {
+            $idBrouillon = $this->idEtat('Brouillon');
+
+            $this->db->runQuery(
+                'INSERT INTO commande (id_client, id_table_gargote, id_user, id_etat_actuel) VALUES (?, ?, ?, ?)',
+                [$idClient, $idTable, $idUser, $idBrouillon]
+            );
+            $idCommande = (int) $this->db->lastInsertId();
+
+            $this->db->runQuery(
+                'INSERT INTO etat_commande (id_etat, id_commande) VALUES (?, ?)',
+                [$idBrouillon, $idCommande]
+            );
+
+            return $idCommande;
+        });
     }
 
     /**
