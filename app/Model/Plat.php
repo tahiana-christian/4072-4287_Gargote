@@ -39,4 +39,19 @@ class Plat
     }
 
     // ===== FIN : REQUÊTE AVEC PAGINATION =====
+
+    public function listerCategorie(): array
+    {
+        return $this->db->fetchAll(
+            'SELECT id, nom_categorie FROM categorie'
+        );
+    }
+
+    public function creer(string $nom_plat, float $prix, int $id_categorie): void
+    {
+        $this->db->runQuery(
+            'INSERT INTO plat (nom_plat, prix, id_categorie) VALUES (?, ?, ?)',
+            [$nom_plat, $prix, $id_categorie]
+        );
+    }
 }
