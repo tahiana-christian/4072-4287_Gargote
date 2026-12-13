@@ -37,6 +37,7 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
         $router->group('', function (Router $router) {
             $router->get('/deconnexion', [AuthController::class, 'deconnecter']);
             $router->get('/plats', [PlatController::class, 'index']);
+            $router->get('/ajout/plat', [PlatController::class, 'afficherAjout']);
         }, [$connecte]);
 
         $router->group('', function (Router $router) {
