@@ -72,5 +72,6 @@
         </div>
 
         <button type="submit">Ajouter le plat</button>
+        <a href="<?= $base_url ?>plats">Retour à la liste des plats</a>
     </form>
 </div>
