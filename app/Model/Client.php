@@ -20,7 +20,7 @@ class Client
 
     public function compter(): int
     {
-        return (int) $this->db->fetchField('SELECT COUNT(*) FROM client WHERE etat_actuel = 1');
+        return (int) $this->db->fetchField('SELECT COUNT(*) FROM client WHERE deleted_at = NULL');
     }
 
     /**
