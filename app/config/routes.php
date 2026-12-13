@@ -49,6 +49,9 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->get('/inscription/client', [ClientController::class, 'afficherInscription']);
 
             $router->get('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
+            $router->get('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'confirmerAnnulation']);
+            $router->post('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
+            
             $router->post('/plats', [PlatController::class, 'ajouter']);
             $router->get('/ajout/plat', [PlatController::class, 'afficherAjout']);
         }, [$gestionnaire]);
