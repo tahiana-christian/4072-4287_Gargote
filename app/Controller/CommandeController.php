@@ -88,7 +88,7 @@ class CommandeController
         $client = (new Client($this->db))->trouverParId((int) $saisie['id_client']);
         $erreurs = [];
 
-        if ($client === null || (int) $client['etat_actuel'] !== 1) {
+        if ($client === null || $client['deleted_at'] !== null) {
             $erreurs['id_client'] = 'Choisissez un client dans la liste.';
         }
 
