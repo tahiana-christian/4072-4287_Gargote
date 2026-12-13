@@ -109,5 +109,6 @@ CREATE TABLE commande_ligne (
     id_commande    INTEGER NOT NULL REFERENCES commande(id),
     id_plat        INTEGER NOT NULL REFERENCES plat(id),
     quantite       INTEGER NOT NULL CHECK (quantite > 0),
-    prix_unitaire  NUMERIC NOT NULL CHECK (prix_unitaire >= 0)
+    prix_unitaire  NUMERIC NOT NULL CHECK (prix_unitaire >= 0),
+    UNIQUE (id_commande, id_plat)
 );
