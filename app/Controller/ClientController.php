@@ -290,4 +290,11 @@ class ClientController
         ], 'content');
         $this->app->render('layout', ['title' => 'Supprimer un client']);
     }
+
+    public function supprimerDefinitivement(string $id): void
+    {
+        $clientModel = new Client($this->db);
+        $clientModel->supprimerDefinitivement((int) $id);
+        $this->app->redirect('/clients/supprimes?efface=1');
+    }
 }
