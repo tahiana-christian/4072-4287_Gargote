@@ -15,4 +15,5 @@
     <p>Tel : <?= htmlspecialchars((string) $client['telephone']) ?></p>
 
     <a class="bouton" href="<?= $base_url ?>clients/<?= (int) $client['id'] ?>/modifier">Modifier</a>
+    <a href="<?= $base_url ?>clients">Retour</a>
 </div>
