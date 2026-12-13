@@ -38,9 +38,21 @@ class Client
         );
     }
 
-    public function listerSupprimes(): array
+    public function compterSupprimes(): int
     {
-        return $this->db->fetchAll('SELECT id, nom, prenom, telephone, deleted_at FROM client WHERE deleted_at IS NOT NULL');
+        return (int) $this->db->fetchField('SELECT COUNT(*) FROM client WHERE deleted_at IS NOT NULL');
+    }
+
+    public function listerSupprimesPage(int $limite, int $offset): array
+    {
+        return $this->db->fetchAll(
+            'SELECT id, nom, prenom, telephone, deleted_at
+            FROM client
+            WHERE deleted_at IS NOT NULL
+            ORDER BY deleted_at DESC
+            LIMIT ? OFFSET ?',
+            [$limite, $offset]
+        );
     }
 
     
