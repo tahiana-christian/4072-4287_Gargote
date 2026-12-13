@@ -46,5 +46,6 @@
         </div>
 
         <button type="submit">S'inscrire</button>
+        <a href="<?= $base_url ?>clients">Retour à la liste des clients</a>
     </form>
 </div>
