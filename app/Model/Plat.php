@@ -47,6 +47,11 @@ class Plat
         );
     }
 
+    public function categorieExiste(int $id): bool
+    {
+        return (int) $this->db->fetchField('SELECT COUNT(*) FROM categorie WHERE id = ?', [$id]) > 0;
+    }
+
     public function creer(string $nom_plat, float $prix, int $id_categorie): void
     {
         $this->db->runQuery(
