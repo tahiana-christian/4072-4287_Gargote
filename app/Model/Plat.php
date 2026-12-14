@@ -25,9 +25,9 @@ class Plat
     {
         return $this->db->fetchAll(
             'SELECT plat.id, plat.nom_plat, plat.prix,
-                    plat.id_categorie, categorie.nom_categorie
+                    plat.id_categorie, categorie.nom_categorie, stock.quantite
             FROM plat
-            JOIN categorie ON categorie.id = plat.id_categorie'
+            JOIN categorie ON categorie.id = plat.id_categorie JOIN stock ON stock.id_plat = plat.id'
         );
     }
 
