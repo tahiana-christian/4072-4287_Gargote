@@ -49,6 +49,12 @@ CREATE TABLE plat (
     id_categorie  INTEGER NOT NULL REFERENCES categorie(id)
 );
 
+CREATE TABLE stock (
+    id            INTEGER PRIMARY KEY,
+    id_plat       INTEGER NOT NULL REFERENCES plat(id),
+    quantite      INTEGER NOT NULL CHECK (quantite >= 0)
+);
+
 CREATE TABLE etat (
     id            INTEGER PRIMARY KEY,
     nom_etat    TEXT    NOT NULL UNIQUE
