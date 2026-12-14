@@ -51,6 +51,13 @@ INSERT INTO plat (nom_plat, prix, id_categorie) VALUES
     ('Jus de fruit',  2500, 2),
     ('Café',           1000, 2);
 
+-- STOCK
+INSERT INTO stock (id_plat, quantite) VALUES
+    (1, 20),
+    (2, 15),
+    (3, 30),
+    (4, 25);
+
 
 -- HISTORIQUE DES PRIX
 INSERT INTO historique_prix_plat (prix, id_plat) VALUES
