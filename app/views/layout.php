@@ -111,6 +111,23 @@
         .pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
         .pagination a, .pagination .page-actuelle { padding: 6px 12px; border: 1px solid var(--bordure-champ); border-radius: 6px; background: var(--carte); color: var(--texte); font-size: 14px; text-decoration: none; }
         .pagination .page-actuelle { background: var(--bouton); border-color: var(--bouton); color: #fff; font-weight: 700; }
+
+        /* Tableau de bord */
+        .indicateurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+        .indicateur { padding: 18px 20px; border: 1px solid var(--bordure); border-radius: 8px; }
+        .indicateur p { margin: 0; }
+        .indicateur .libelle { font-weight: 600; }
+        .indicateur .valeur { margin: 6px 0; font-size: 30px; font-weight: 700; }
+        .form-periode { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+        .form-periode .champ { width: 180px; margin-bottom: 0; }
+        .form-periode button { margin-top: 27px; }
+        .form-periode > a { margin-top: 38px; }
+        .graphique { display: block; width: 100%; height: auto; margin-top: 12px; }
+        .graphique rect { fill: var(--bouton); }
+        .graphique .axe { stroke: var(--bordure-champ); }
+        .graphique text { font-size: 11px; fill: var(--doux); text-anchor: middle; }
+        details { margin-top: 12px; }
+        summary { cursor: pointer; color: var(--lien); }
     </style>
 </head>
 <body>
@@ -121,12 +138,12 @@
 
             <?php if (isset($_SESSION['user'])): ?>
                 <?php if (in_array($_SESSION['user']['role'] ?? '', ['Gestionnaire', 'Administrateur'], true)): ?>
+                    <a href="<?= $base_url ?>tableau-de-bord">Tableau de bord</a>
                     <a href="<?= $base_url ?>clients">Clients</a>
                 <?php endif; ?>
 
                 <a href="<?= $base_url ?>commandes">Commandes</a>
                 <a href="<?= $base_url ?>plats">Plats</a>
-                <a href="<?= $base_url ?>profil">Profil</a>
                 <a href="<?= $base_url ?>deconnexion">Déconnexion</a>
             <?php else: ?>
                 <a href="<?= $base_url ?>inscription">Inscription</a>
