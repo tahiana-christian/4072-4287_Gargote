@@ -43,6 +43,7 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->get('/commandes', [CommandeController::class, 'index']);
             $router->get('/profil', [AuthController::class, 'profil']);
             $router->post('/profil', [AuthController::class, 'modifierProfil']);
+            $router->post('/profil/verifier-mot-de-passe', [AuthController::class, 'verifierMotDePasseActuel']);
             $router->get('/commandes/nouvelle', [CommandeController::class, 'afficherCreation']);
             $router->post('/commandes', [CommandeController::class, 'creer']);
             $router->get('/commandes/@id:[0-9]+', [CommandeController::class, 'afficherDetail']);
