@@ -84,6 +84,8 @@ h1 { margin: 0 0 20px; font-size: 28px; }
 .muted { color: var(--doux); font-size: 14px; }
 .detail p { margin: 0 0 14px; font-size: 18px; }
 .profil-informations p { margin: 0 0 14px; font-size: 18px; }
+.bloc-mot-de-passe { margin-bottom: 18px; padding: 16px 20px; border: 1px solid var(--bordure); border-radius: 12px; background: #fafafc; }
+.bloc-mot-de-passe h2 { margin-top: 0; }
 
 /* Formulaires */
 .champ { margin-bottom: 18px; }
