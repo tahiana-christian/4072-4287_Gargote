@@ -94,7 +94,7 @@ h1 { margin: 0 0 20px; font-size: 28px; }
 .erreur-champ { margin: 6px 0 0; color: var(--erreur); font-size: 13px; }
 .erreur-champ::before { content: "⚠ "; }
 .etroite form > button { width: 100%; }
-.actions { display: flex; align-items: center; gap: 20px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 
 /* Boutons */
 button, .bouton { display: inline-block; padding: 11px 22px; border: none; border-radius: 12px; background: var(--bouton); color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
@@ -121,11 +121,16 @@ h2 { margin: 28px 0 8px; font-size: 20px; }
 .vide { padding: 40px; border: 1px dashed var(--bordure-champ); border-radius: 12px; background: #fafafc; color: var(--doux); text-align: center; }
 
 /* Tableaux et pagination */
+/* Si un tableau est plus large que l'écran, seul le tableau défile sur le côté, pas toute la carte */
+.tableau-defilant { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 th { padding: 12px 16px; border-bottom: 1px solid var(--bordure); color: var(--doux); font-size: 14px; font-weight: 600; text-align: left; }
 td { padding: 12px 16px; border-bottom: 1px solid var(--bordure); }
 tbody tr:hover { background: #fafafc; }
 .nombre { text-align: right; }
+/* Colonnes « Action » des listes de clients */
+.col-action { width: 220px; }
+.col-action.large { width: 260px; }
 .pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .pagination a, .pagination .page-actuelle { padding: 6px 12px; border: 1px solid var(--bordure-champ); border-radius: 8px; background: var(--carte); color: var(--texte); font-size: 14px; text-decoration: none; }
 .pagination .page-actuelle { background: var(--bouton); border-color: var(--bouton); color: #fff; font-weight: 700; }
@@ -165,18 +170,45 @@ summary { cursor: pointer; color: var(--lien); }
 .panneau-accueil h2 { margin: 48px 0 12px; font-size: 26px; }
 .panneau-accueil p { margin: 0; }
 
-/* Téléphone : le menu passe au-dessus du contenu */
+/* Tablette : le menu passe au-dessus du contenu */
 @media (max-width: 900px) {
     body { display: block; }
-    .menu-lateral { position: static; width: auto; height: auto; padding: 20px; }
-    .sous-titre { margin-bottom: 16px; }
-    .menu-lateral nav { flex-direction: row; flex-wrap: wrap; }
-    .menu-lateral nav a { padding: 8px 12px; }
-    .credit { margin-top: 12px; }
+    .menu-lateral { position: static; width: auto; height: auto; padding: 16px 20px; }
+    .brand { font-size: 28px; }
+    .sous-titre { display: none; }
+    .menu-lateral nav { flex-direction: row; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+    .menu-lateral nav a { gap: 8px; padding: 8px 12px; }
+    .credit { margin-top: 8px; }
     main { padding: 20px; }
     .card { padding: 20px; }
 }
 
-/* Colonnes « Action » des listes de clients */
-.col-action { width: 220px; }
-.col-action.large { width: 260px; }
+/* Téléphone : tout est plus compact */
+@media (max-width: 600px) {
+    .menu-lateral nav a { padding: 6px 10px; font-size: 14px; }
+    .menu-lateral nav svg { width: 18px; height: 18px; }
+    main { padding: 12px; }
+    .card { padding: 20px 16px; }
+    h1 { font-size: 24px; }
+    /* Une valeur reste sur une seule ligne (date, n°) : le tableau défile sur le côté si besoin */
+    th, td { padding: 10px 8px; }
+    td { white-space: nowrap; }
+    .col-action, .col-action.large { width: auto; }
+    .vide { padding: 24px 16px; }
+    .actions { gap: 12px; }
+
+    /* En dessous de 16px, le téléphone zoome sur la page quand on touche un champ */
+    .champ input, .champ select, .form-ligne input { font-size: 16px; }
+
+    /* Période du tableau de bord : un champ par ligne */
+    .form-periode { align-items: center; }
+    .form-periode .champ { width: 100%; }
+    .form-periode button, .form-periode > a { margin-top: 0; }
+
+    /* Le graphique est réduit pour tenir dans l'écran : on grossit le texte des dates pour qu'il reste lisible */
+    .graphique text { font-size: 22px; }
+    .indicateur .valeur { font-size: 26px; }
+
+    .panneau-accueil { padding: 24px; }
+    .panneau-accueil h2 { margin-top: 24px; }
+}
