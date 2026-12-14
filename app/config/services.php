@@ -54,6 +54,20 @@ $app->view()->set('base_url', $config->baseUrl());
 $app->view()->set('csp_nonce', $nonce);
 
 // ---------------------------------------------------------------------------
+// Page 404 : remplace le texte brut en anglais de Flight par une page
+// dans la mise en page de l'application, en gardant le code 404.
+// Utilisée pour une adresse inexistante et par $this->app->notFound() dans les contrôleurs.
+// On n'appelle pas send() : Flight envoie la réponse lui-même à la fin de la requête.
+// (Dans un contrôleur, un send() trop tôt ferait perdre la page et donnerait une page blanche.)
+// ---------------------------------------------------------------------------
+$app->map('notFound', function () use ($app) {
+    $contenu = $app->view()->fetch('404');
+    $page = $app->view()->fetch('layout', ['title' => 'Page introuvable', 'content' => $contenu]);
+
+    $app->response()->clearBody()->status(404)->write($page);
+});
+
+// ---------------------------------------------------------------------------
 // Injection de dépendances (Dice) pour les contrôleurs
 // ---------------------------------------------------------------------------
 $substitutions = [
