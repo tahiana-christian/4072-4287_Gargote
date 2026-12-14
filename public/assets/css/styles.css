@@ -64,6 +64,7 @@ a { color: var(--lien); }
 .menu-lateral nav a:hover { background: var(--principal-clair); color: var(--principal-fonce); }
 .menu-lateral nav svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .credit { margin: auto 0 0; color: var(--doux); font-size: 12px; }
+.bouton-menu { display: none; }  /* le bouton « Menu » n'existe que sur petit écran */
 
 /* Cartes */
 main { flex: 1; min-width: 0; max-width: 1140px; padding: 40px; }
@@ -170,23 +171,30 @@ summary { cursor: pointer; color: var(--lien); }
 .panneau-accueil h2 { margin: 48px 0 12px; font-size: 26px; }
 .panneau-accueil p { margin: 0; }
 
-/* Tablette : le menu passe au-dessus du contenu */
+/* Tablette et téléphone : une barre en haut, les liens sont cachés derrière le bouton « Menu » */
 @media (max-width: 900px) {
     body { display: block; }
-    .menu-lateral { position: static; width: auto; height: auto; padding: 16px 20px; }
+    .menu-lateral { z-index: 10; width: auto; height: auto; padding: 12px 20px; box-shadow: var(--ombre); }
+    .haut-menu { display: flex; justify-content: space-between; align-items: center; }
     .brand { font-size: 28px; }
     .sous-titre { display: none; }
-    .menu-lateral nav { flex-direction: row; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
-    .menu-lateral nav a { gap: 8px; padding: 8px 12px; }
-    .credit { margin-top: 8px; }
+
+    .bouton-menu { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--principal-clair); color: var(--principal-fonce); }
+    .bouton-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+    /* Menu fermé : on ne voit que le logo et le bouton */
+    .menu-lateral nav, .credit { display: none; }
+    /* Menu ouvert (classe ajoutée par le bouton) : un lien par ligne, assez haut pour le doigt */
+    .menu-lateral.ouvert nav { display: flex; margin-top: 12px; }
+    .menu-lateral.ouvert .credit { display: block; margin-top: 12px; }
+    .menu-lateral nav a { padding: 12px 16px; }
+
     main { padding: 20px; }
     .card { padding: 20px; }
 }
 
 /* Téléphone : tout est plus compact */
 @media (max-width: 600px) {
-    .menu-lateral nav a { padding: 6px 10px; font-size: 14px; }
-    .menu-lateral nav svg { width: 18px; height: 18px; }
     main { padding: 12px; }
     .card { padding: 20px 16px; }
     h1 { font-size: 24px; }
@@ -196,6 +204,11 @@ summary { cursor: pointer; color: var(--lien); }
     .col-action, .col-action.large { width: auto; }
     .vide { padding: 24px 16px; }
     .actions { gap: 12px; }
+
+    /* Cibles plus grandes pour le doigt : petits boutons et numéros de page */
+    .bouton.petit { padding: 10px 14px; }
+    .pagination a, .pagination .page-actuelle { padding: 10px 14px; }
+    .form-ligne input { height: 40px; }
 
     /* En dessous de 16px, le téléphone zoome sur la page quand on touche un champ */
     .champ input, .champ select, .form-ligne input { font-size: 16px; }

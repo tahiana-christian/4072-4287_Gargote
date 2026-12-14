@@ -20,10 +20,17 @@
 </head>
 <body>
     <aside class="menu-lateral">
-        <div class="brand">Gargantua<span>.</span></div>
+        <div class="haut-menu">
+            <div class="brand">Gargantua<span>.</span></div>
+            <!-- Visible seulement sur petit écran : affiche ou cache les liens -->
+            <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                Menu
+            </button>
+        </div>
         <p class="sous-titre">Gestion de la gargote</p>
 
-        <nav>
+        <nav id="menu-principal">
             <a href="<?= $base_url ?>">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
                 Accueil
@@ -90,6 +97,13 @@
             document.querySelectorAll('button[type="submit"]').forEach(function (bouton) {
                 bouton.disabled = false;
             });
+        });
+
+        // Téléphone : le bouton « Menu » ouvre ou ferme la liste des liens.
+        const boutonMenu = document.querySelector('.bouton-menu');
+        boutonMenu.addEventListener('click', function () {
+            const ouvert = document.querySelector('.menu-lateral').classList.toggle('ouvert');
+            boutonMenu.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
         });
     </script>
 </body>

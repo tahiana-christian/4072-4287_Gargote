@@ -101,7 +101,7 @@ $dateFr = fn (string $jour): string => date('d/m/Y', strtotime($jour));
                     <?php endif; ?>
                 <?php endforeach; ?>
             </svg>
-            <p class="muted">Jour le plus fort : <?= $ariary($montantMax) ?>. Survolez un bâton pour voir son montant.</p>
+            <p class="muted">Jour le plus fort : <?= $ariary($montantMax) ?>. Survolez un bâton pour voir son montant, ou ouvrez le détail ci-dessous.</p>
 
             <details>
                 <summary>Voir les chiffres jour par jour</summary>
