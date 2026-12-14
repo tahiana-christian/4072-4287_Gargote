@@ -27,7 +27,7 @@ Créer la base `database.sqlite` à partir des scripts `database/schema.sql` et 
 php -r '$p = new PDO(''sqlite:database.sqlite''); $p->exec(file_get_contents(''database/schema.sql'')); $p->exec(file_get_contents(''database/seed.sql''));'
 ```
 
-Pages : `/`, `/connexion`, `/inscription`, `/clients`, `/plats`, `/commandes`, `/ajout/plat`, `/clients/supprimes` (administrateur), `/tableau-de-bord` (gestionnaire et administrateur).
+Pages : `/`, `/connexion`, `/inscription`, `/clients`, `/plats`, `/commandes`, `/profil` (tout compte connecté), `/ajout/plat`, `/clients/supprimes` (administrateur), `/tableau-de-bord` (gestionnaire et administrateur).
 
 | Login | Mot de passe | Rôle |
 |---|---|---|
@@ -48,7 +48,7 @@ app/
 ├── commands/     commande « php runway migrate »
 ├── views/        vues PHP (layout.php + pages)
 └── log/
-public/           index.php (point d'entrée web), css/styles.css (tout le style)
+public/           index.php (point d'entrée web), assets/css/styles.css (tout le style), assets/js/app.js (tout le JavaScript)
 .env              réglages (DB_SQLITE_PATH pour changer le fichier SQLite)
 ```
 
