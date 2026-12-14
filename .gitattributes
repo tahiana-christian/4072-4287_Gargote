@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Barre « Languages » de GitHub : Linguist ignore le SQL par défaut (fichiers de « données »).
+# Nos scripts database/schema.sql et database/seed.sql font partie du projet : on les compte.
+*.sql linguist-detectable=true
