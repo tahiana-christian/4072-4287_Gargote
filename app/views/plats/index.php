@@ -85,6 +85,7 @@
             <thead>
                 <tr>
                     <th>Plat</th>
+                    <th>Disponible</th>
                     <th>Catégorie</th>
                     <th class="nombre">Prix (Ar)</th>
                 </tr>
@@ -94,6 +95,7 @@
                 <?php foreach ($plats as $plat): ?>
                     <tr>
                         <td><?= htmlspecialchars($plat['nom_plat']) ?></td>
+                        <td><?= htmlspecialchars($plat['quantite']) ?></td>
                         <td><?= htmlspecialchars($plat['nom_categorie']) ?></td>
                         <td class="nombre">
                             <?= number_format((float) $plat['prix'], 0, ',', ' ') ?>
