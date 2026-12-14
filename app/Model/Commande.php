@@ -54,6 +54,75 @@ class Commande
 
     // ===== FIN : REQUÊTE AVEC PAGINATION =====
 
+    // ===== DÉBUT : TABLEAU DE BORD =====
+    // Les périodes vont de $debut (inclus) à $finExclue (exclue), au format AAAA-MM-JJ.
+    // Exemple pour le 13/12 : de '2026-12-13' à '2026-12-14', donc toute la journée du 13.
+
+    /**
+     * Nombre de commandes passées dans la période, sans les commandes annulées.
+     */
+    public function compterEntre(string $debut, string $finExclue): int
+    {
+        return (int) $this->db->fetchField(
+            "SELECT COUNT(*)
+             FROM commande
+             JOIN etat ON etat.id = commande.id_etat_actuel
+             WHERE commande.date_commande >= ? AND commande.date_commande < ?
+               AND etat.nom_etat <> 'Annulée'",
+            [$debut, $finExclue]
+        );
+    }
+
+    /**
+     * Chiffre d'affaires : somme des totaux des commandes validées ou livrées.
+     * Un brouillon n'est pas encore confirmé, une commande annulée ne rapporte rien.
+     */
+    public function chiffreAffaires(string $debut, string $finExclue): float
+    {
+        return (float) $this->db->fetchField(
+            "SELECT COALESCE(SUM(commande.total), 0)
+             FROM commande
+             JOIN etat ON etat.id = commande.id_etat_actuel
+             WHERE commande.date_commande >= ? AND commande.date_commande < ?
+               AND etat.nom_etat IN ('Validée', 'Livrée')",
+            [$debut, $finExclue]
+        );
+    }
+
+    /**
+     * Même calcul que chiffreAffaires(), mais jour par jour (pour le graphique).
+     * Les jours sans vente n'apparaissent pas : le contrôleur les ajoute avec 0.
+     *
+     * @return array<int,mixed>
+     */
+    public function chiffreAffairesParJour(string $debut, string $finExclue): array
+    {
+        return $this->db->fetchAll(
+            "SELECT date(commande.date_commande) AS jour, SUM(commande.total) AS montant
+             FROM commande
+             JOIN etat ON etat.id = commande.id_etat_actuel
+             WHERE commande.date_commande >= ? AND commande.date_commande < ?
+               AND etat.nom_etat IN ('Validée', 'Livrée')
+             GROUP BY jour",
+            [$debut, $finExclue]
+        );
+    }
+
+    /**
+     * Commandes pas encore livrées : en brouillon ou validées, quelle que soit leur date.
+     */
+    public function compterEnAttente(): int
+    {
+        return (int) $this->db->fetchField(
+            "SELECT COUNT(*)
+             FROM commande
+             JOIN etat ON etat.id = commande.id_etat_actuel
+             WHERE etat.nom_etat IN ('Brouillon', 'Validée')"
+        );
+    }
+
+    // ===== FIN : TABLEAU DE BORD =====
+
     /**
      * @return array<string,mixed>|null
      */
