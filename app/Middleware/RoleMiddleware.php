@@ -44,8 +44,8 @@ class RoleMiddleware
             exit;
         }
 
-        // Connecté, mais sans le bon rôle. halt() arrête aussi la requête.
-        $this->app->halt(403, "Accès refusé : vous n'avez pas les droits pour cette page.");
+        // Connecté, mais sans le bon rôle : page 403, et la requête s'arrête (voir services.php).
+        $this->app->accesRefuse("vous n'avez pas les droits pour cette page.");
     }
 
     private function roleActuel(): string

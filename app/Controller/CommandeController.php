@@ -286,7 +286,7 @@ class CommandeController
         }
 
         if (!$this->peutToutGerer() && (int) $commande['id_user'] !== $this->idUtilisateur()) {
-            $this->app->halt(403, 'Accès refusé : cette commande appartient à un autre utilisateur.');
+            $this->app->accesRefuse('cette commande appartient à un autre utilisateur.');
             return null;
         }
 

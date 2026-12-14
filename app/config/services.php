@@ -68,6 +68,19 @@ $app->map('notFound', function () use ($app) {
 });
 
 // ---------------------------------------------------------------------------
+// Page 403 : accès refusé, dans la mise en page de l'application.
+// Ici on garde halt() : il envoie la page avec le code 403 PUIS arrête la requête,
+// pour que la page protégée ne s'exécute jamais.
+// Utilisée par RoleMiddleware et CommandeController : $this->app->accesRefuse('raison');
+// ---------------------------------------------------------------------------
+$app->map('accesRefuse', function (string $message) use ($app) {
+    $contenu = $app->view()->fetch('403', ['message' => $message]);
+    $page = $app->view()->fetch('layout', ['title' => 'Accès refusé', 'content' => $contenu]);
+
+    $app->halt(403, $page);
+});
+
+// ---------------------------------------------------------------------------
 // Injection de dépendances (Dice) pour les contrôleurs
 // ---------------------------------------------------------------------------
 $substitutions = [
