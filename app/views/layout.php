@@ -144,6 +144,7 @@
 
                 <a href="<?= $base_url ?>commandes">Commandes</a>
                 <a href="<?= $base_url ?>plats">Plats</a>
+                <a href="<?= $base_url ?>profil">Profil</a>
                 <a href="<?= $base_url ?>deconnexion">Déconnexion</a>
             <?php else: ?>
                 <a href="<?= $base_url ?>inscription">Inscription</a>
