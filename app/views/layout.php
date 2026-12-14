@@ -2,7 +2,7 @@
 /**
  * Mise en page commune.
  * Design adapté du modèle « Sedap » de ThemeWagon (https://themewagon.com/themes/sedap/) :
- * le style est dans public/css/styles.css (CSS simple, sans Tailwind).
+ * le style est dans public/assets/css/styles.css (CSS simple, sans Tailwind).
  *
  * @var string $title   Titre de la page
  * @var string $content HTML de la vue, rendu avant via render(..., 'content')
@@ -16,7 +16,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($title ?? 'Flight PHP') ?></title>
-    <link rel="stylesheet" href="<?= $base_url ?>css/styles.css">
+    <link rel="stylesheet" href="<?= $base_url ?>assets/css/styles.css">
 </head>
 <body>
     <aside class="menu-lateral">
