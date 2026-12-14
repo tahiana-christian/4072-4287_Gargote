@@ -9,7 +9,6 @@
  * @var array<string,string> $saisie      Login et e-mail à afficher dans le formulaire
  * @var string|null $message              Message de succès
  * @var string $base_url
- * @var string $csp_nonce
  */
 ?>
 
@@ -64,7 +63,8 @@
 
         <div class="champ">
             <label for="password_actuel">Mot de passe actuel</label>
-            <input type="password" id="password_actuel" name="password_actuel" autocomplete="current-password">
+            <input type="password" id="password_actuel" name="password_actuel" autocomplete="current-password"
+                   data-verification="<?= $base_url ?>profil/verifier-mot-de-passe">
             <p class="muted">Obligatoire pour changer d'e-mail ou de mot de passe.</p>
             <!-- Rempli par le script : résultat de la vérification en direct -->
             <p class="muted" id="verification-mot-de-passe" aria-live="polite"></p>
@@ -73,7 +73,7 @@
             <?php endif; ?>
         </div>
 
-        <!-- Affiché seulement quand le mot de passe actuel est correct (voir le script en bas) -->
+        <!-- Affiché seulement quand le mot de passe actuel est correct (voir public/assets/js/app.js) -->
         <div class="bloc-mot-de-passe" id="bloc-mot-de-passe">
             <h2>Changer mon mot de passe</h2>
             <p class="muted">Laissez ces champs vides pour garder votre mot de passe.</p>
@@ -99,59 +99,3 @@
         <button type="submit">Enregistrer</button>
     </form>
 </div>
-
-<script nonce="<?= $csp_nonce ?>">
-    // Le bloc « Changer mon mot de passe » n'apparaît que si le serveur confirme que
-    // le mot de passe actuel est correct. Il reste aussi visible s'il contient une erreur.
-    const champActuel = document.getElementById('password_actuel');
-    const blocMotDePasse = document.getElementById('bloc-mot-de-passe');
-    const messageVerification = document.getElementById('verification-mot-de-passe');
-    const blocAvecErreur = blocMotDePasse.querySelector('.erreur-champ') !== null;
-    let minuteur = null;
-
-    function afficherBlocMotDePasse(correct) {
-        blocMotDePasse.hidden = !correct && !blocAvecErreur;
-    }
-
-    async function verifierMotDePasse() {
-        const valeur = champActuel.value;
-        if (valeur === '') {
-            return;
-        }
-
-        let resultat = { correct: false, bloque: false };
-        try {
-            const reponse = await fetch('<?= $base_url ?>profil/verifier-mot-de-passe', {
-                method: 'POST',
-                body: new URLSearchParams({ password_actuel: valeur }),
-            });
-            resultat = await reponse.json();
-        } catch (erreur) {
-            // Problème réseau : on laisse le bloc caché, le serveur vérifiera à l'envoi.
-        }
-
-        // La personne a continué à taper pendant la vérification : on attend la suivante.
-        if (champActuel.value !== valeur) {
-            return;
-        }
-
-        afficherBlocMotDePasse(resultat.correct);
-        if (resultat.correct) {
-            messageVerification.textContent = '✓ Mot de passe correct.';
-        } else if (resultat.bloque) {
-            messageVerification.textContent = "Trop d'essais : vérification arrêtée. Reconnectez-vous pour réessayer.";
-        } else {
-            messageVerification.textContent = '';
-        }
-    }
-
-    // On attend une demi-seconde sans frappe avant de vérifier, pour ne pas envoyer une requête par lettre.
-    champActuel.addEventListener('input', function () {
-        clearTimeout(minuteur);
-        afficherBlocMotDePasse(false);
-        messageVerification.textContent = '';
-        minuteur = setTimeout(verifierMotDePasse, 500);
-    });
-
-    afficherBlocMotDePasse(false);
-</script>
