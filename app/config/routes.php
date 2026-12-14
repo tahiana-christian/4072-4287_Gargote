@@ -13,6 +13,7 @@ use App\Controller\ClientController;
 use App\Controller\CommandeController;
 use App\Controller\HomeController;
 use App\Controller\PlatController;
+use App\Controller\TableauDeBordController;
 use App\Middleware\RoleMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
@@ -40,7 +41,6 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->get('/plats', [PlatController::class, 'index']);
 
             $router->get('/commandes', [CommandeController::class, 'index']);
-            $router->get('/profil', [AuthController::class, 'profil']);
             $router->get('/commandes/nouvelle', [CommandeController::class, 'afficherCreation']);
             $router->post('/commandes', [CommandeController::class, 'creer']);
             $router->get('/commandes/@id:[0-9]+', [CommandeController::class, 'afficherDetail']);
@@ -52,6 +52,8 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
         }, [$connecte]);
 
         $router->group('', function (Router $router) {
+            $router->get('/tableau-de-bord', [TableauDeBordController::class, 'index']);
+
             $router->get('/clients', [ClientController::class, 'index']);
             $router->post('/clients', [ClientController::class, 'inscrire']);
             
@@ -70,6 +72,7 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
         $router->group('', function (Router $router) {
             $router->get('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'confirmerSuppression']);
             $router->post('/clients/@id:[0-9]+/supprimer', [ClientController::class, 'supprimer']);
+
             $router->get('/clients/supprimes', [ClientController::class, 'indexSupprimes']);
             $router->get('/clients/@id:[0-9]+/supprimer-definitivement', [ClientController::class, 'confirmerSuppressionDefinitive']);
             $router->post('/clients/@id:[0-9]+/supprimer-definitivement', [ClientController::class, 'supprimerDefinitivement']);
