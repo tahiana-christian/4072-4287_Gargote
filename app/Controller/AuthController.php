@@ -46,21 +46,14 @@ class AuthController
         $user = new User($this->db);
         $erreurs = [];
 
-        if ($saisie['login'] === '') {
-            $erreurs['login'] = 'Le login est obligatoire.';
-        } elseif (mb_strlen($saisie['login']) < 3 || mb_strlen($saisie['login']) > 30) {
-            $erreurs['login'] = 'Le login doit contenir entre 3 et 30 caractères.';
-        } elseif ($user->loginExiste($saisie['login'])) {
-            $erreurs['login'] = 'Ce login est déjà utilisé.';
+        $erreurLogin = $this->erreurLogin($user, $saisie['login']);
+        if ($erreurLogin !== null) {
+            $erreurs['login'] = $erreurLogin;
         }
 
-        if ($saisie['email'] === '') {
-            $erreurs['email'] = "L'e-mail est obligatoire.";
-        } elseif (!preg_match('/^[^@\s]+@[a-z0-9.-]+\.[a-z]{2,}$/i', $saisie['email'])
-            || filter_var($saisie['email'], FILTER_VALIDATE_EMAIL) === false) {
-            $erreurs['email'] = "L'e-mail doit avoir la forme nom@domaine.com.";
-        } elseif ($user->emailExiste($saisie['email'])) {
-            $erreurs['email'] = 'Cet e-mail est déjà utilisé.';
+        $erreurEmail = $this->erreurEmail($user, $saisie['email']);
+        if ($erreurEmail !== null) {
+            $erreurs['email'] = $erreurEmail;
         }
 
         if (mb_strlen($motDePasse) < 8) {
@@ -87,6 +80,42 @@ class AuthController
         }
 
         $this->app->redirect('/inscription?succes=1');
+    }
+
+    /**
+     * Règles du login, communes à l'inscription et au profil.
+     * $idIgnore : utilisateur à ne pas compter dans la vérification « déjà utilisé » (soi-même).
+     */
+    private function erreurLogin(User $user, string $login, int $idIgnore = 0): ?string
+    {
+        if ($login === '') {
+            return 'Le login est obligatoire.';
+        }
+        if (mb_strlen($login) < 3 || mb_strlen($login) > 30) {
+            return 'Le login doit contenir entre 3 et 30 caractères.';
+        }
+        if ($user->loginExiste($login, $idIgnore)) {
+            return 'Ce login est déjà utilisé.';
+        }
+
+        return null;
+    }
+
+    /** Règles de l'e-mail, communes à l'inscription et au profil. */
+    private function erreurEmail(User $user, string $email, int $idIgnore = 0): ?string
+    {
+        if ($email === '') {
+            return "L'e-mail est obligatoire.";
+        }
+        if (!preg_match('/^[^@\s]+@[a-z0-9.-]+\.[a-z]{2,}$/i', $email)
+            || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            return "L'e-mail doit avoir la forme nom@domaine.com.";
+        }
+        if ($user->emailExiste($email, $idIgnore)) {
+            return 'Cet e-mail est déjà utilisé.';
+        }
+
+        return null;
     }
 
     /**
@@ -194,12 +223,140 @@ class AuthController
             return;
         }
 
+        $this->afficherProfil([], $this->saisieActuelle());
+    }
+
+    // ===== DÉBUT : MODIFICATION DU PROFIL =====
+    // L'identifiant et le rôle viennent toujours de la session, jamais du formulaire.
+
+    public function modifierProfil(): void
+    {
+        $id = (int) $_SESSION['user']['id'];
+        $data = $this->app->request()->data;
+        $saisie = [
+            'login' => trim($this->texte($data->login)),
+            'email' => trim($this->texte($data->email)),
+        ];
+        $motDePasseActuel = $this->texte($data->password_actuel);
+        $nouveau = $this->texte($data->nouveau_password);
+        $confirmation = $this->texte($data->confirmation_password);
+
+        $user = new User($this->db);
+        $erreurs = [];
+
+        $erreurLogin = $this->erreurLogin($user, $saisie['login'], $id);
+        if ($erreurLogin !== null) {
+            $erreurs['login'] = $erreurLogin;
+        }
+
+        $erreurEmail = $this->erreurEmail($user, $saisie['email'], $id);
+        if ($erreurEmail !== null) {
+            $erreurs['email'] = $erreurEmail;
+        }
+
+        // Le mot de passe actuel est demandé pour changer d'e-mail (s'il est valide) ou de mot de passe.
+        $changeEmail = $erreurEmail === null && $saisie['email'] !== $_SESSION['user']['email'];
+        $changeMotDePasse = $nouveau !== '' || $confirmation !== '';
+
+        if (($changeEmail || $changeMotDePasse) && !$this->bonMotDePasse($user, $id, $motDePasseActuel)) {
+            $erreurs['password_actuel'] = $motDePasseActuel === ''
+                ? "Saisissez votre mot de passe actuel pour changer d'e-mail ou de mot de passe."
+                : 'Le mot de passe actuel est incorrect.';
+        }
+
+        if ($changeMotDePasse) {
+            $erreurs = array_merge($erreurs, $this->erreursNouveauMotDePasse($motDePasseActuel, $nouveau, $confirmation));
+        }
+
+        if ($erreurs !== []) {
+            // Les mots de passe ne sont jamais réaffichés dans la page.
+            $this->afficherProfil($erreurs, $saisie);
+            return;
+        }
+
+        try {
+            $user->enregistrerProfil($id, $saisie['login'], $saisie['email'], $changeMotDePasse ? $nouveau : null);
+        } catch (Throwable $e) {
+            Debugger::log($e);
+            $this->afficherProfil(['general' => "La modification n'a pas pu aboutir. Réessayez plus tard."], $saisie);
+            return;
+        }
+
+        // La session doit suivre la base, sinon le menu afficherait l'ancien login.
+        $_SESSION['user']['login'] = $saisie['login'];
+        $_SESSION['user']['email'] = $saisie['email'];
+
+        if ($changeMotDePasse) {
+            // Nouvel identifiant de session après un changement de mot de passe.
+            session_regenerate_id(true);
+            $this->app->redirect('/profil?succes=mot-de-passe');
+            return;
+        }
+
+        $this->app->redirect('/profil?succes=infos');
+    }
+
+    /** @return array<string,string> Erreurs du nouveau mot de passe (vide si tout va bien). */
+    private function erreursNouveauMotDePasse(string $actuel, string $nouveau, string $confirmation): array
+    {
+        if (mb_strlen($nouveau) < 8) {
+            return ['nouveau_password' => 'Le nouveau mot de passe doit contenir au moins 8 caractères.'];
+        }
+        if ($nouveau === $actuel) {
+            return ['nouveau_password' => "Le nouveau mot de passe doit être différent de l'actuel."];
+        }
+        if ($nouveau !== $confirmation) {
+            return ['confirmation_password' => 'Les deux mots de passe ne correspondent pas.'];
+        }
+
+        return [];
+    }
+
+    /** Une valeur envoyée par le navigateur, ou '' si ce n'est pas du texte (ex : champ[]=… dans l'adresse). */
+    private function texte(mixed $valeur): string
+    {
+        return is_string($valeur) ? $valeur : '';
+    }
+
+    private function bonMotDePasse(User $user, int $id, string $motDePasse): bool
+    {
+        $hash = $user->motDePasseHache($id);
+
+        return $hash !== null && password_verify($motDePasse, $hash);
+    }
+
+    /** @return array<string,string> */
+    private function saisieActuelle(): array
+    {
+        return [
+            'login' => (string) $_SESSION['user']['login'],
+            'email' => (string) $_SESSION['user']['email'],
+        ];
+    }
+
+    /**
+     * @param array<string,string> $erreurs
+     * @param array<string,string> $saisie
+     */
+    private function afficherProfil(array $erreurs, array $saisie): void
+    {
+        $messages = [
+            'infos' => 'Vos informations ont bien été modifiées.',
+            'mot-de-passe' => 'Vos informations et votre nouveau mot de passe ont bien été enregistrés.',
+        ];
+        $succes = $this->texte($this->app->request()->query->succes);
+
         $this->app->render('auth/profil', [
             'utilisateur' => $_SESSION['user'],
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+            'message' => $messages[$succes] ?? null,
         ], 'content');
 
         $this->app->render('layout', [
             'title' => 'Mon profil',
         ]);
     }
+
+    // ===== FIN : MODIFICATION DU PROFIL =====
 }
