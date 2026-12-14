@@ -97,6 +97,9 @@ CREATE TABLE commande (
     total               NUMERIC NOT NULL DEFAULT 0 CHECK (total >= 0)
 );
 
+-- Le tableau de bord cherche les commandes par date : l'index évite de relire toute la table.
+CREATE INDEX idx_commande_date ON commande (date_commande);
+
 CREATE TABLE etat_commande (
     id                  INTEGER PRIMARY KEY,
     date                TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
