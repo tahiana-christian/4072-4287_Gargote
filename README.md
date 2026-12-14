@@ -48,7 +48,7 @@ app/
 ├── commands/     commande « php runway migrate »
 ├── views/        vues PHP (layout.php + pages)
 └── log/
-public/           index.php (point d'entrée web)
+public/           index.php (point d'entrée web), css/styles.css (tout le style)
 .env              réglages (DB_SQLITE_PATH pour changer le fichier SQLite)
 ```
 

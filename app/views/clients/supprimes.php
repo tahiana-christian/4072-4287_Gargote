@@ -24,7 +24,7 @@
         <p class="muted"><?= $total ?> client(s) supprimé(s)</p>
         <table>
             <thead>
-                <tr><th>Nom</th><th>Téléphone</th><th>Supprimé le</th><th style="width: 260px">Action</th></tr>
+                <tr><th>Nom</th><th>Téléphone</th><th>Supprimé le</th><th class="col-action large">Action</th></tr>
             </thead>
             <tbody>
                 <?php foreach ($clients as $client): ?>

@@ -28,7 +28,7 @@
         <p class="muted"><?= $total ?> client(s) au total</p>
         <table>
             <thead>
-                <tr><th>Nom</th><th style="width: 220px">Action</th></tr>
+                <tr><th>Nom</th><th class="col-action">Action</th></tr>
             </thead>
             <tbody>
                 <?php $peutSupprimer = ($_SESSION['user']['role'] ?? '') === 'Administrateur'; ?>
