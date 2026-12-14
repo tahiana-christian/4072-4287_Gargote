@@ -13,6 +13,9 @@ use Tracy\Debugger;
 
 class AuthController
 {
+    /** Nombre de mots de passe faux acceptés par la vérification en direct du profil. */
+    private const ERREURS_MOT_DE_PASSE_MAX = 10;
+
     /** @var Engine<object> */
     private $app;
 
@@ -294,6 +297,32 @@ class AuthController
         }
 
         $this->app->redirect('/profil?succes=infos');
+    }
+
+    /**
+     * Appelée par le script de la page profil pendant la saisie du mot de passe actuel.
+     * Répond seulement { "correct": true / false } : le bloc « Changer mon mot de passe » s'affiche si c'est correct.
+     * Au-delà de 10 erreurs dans la session, on ne vérifie plus, pour qu'on ne puisse pas deviner le mot de passe en boucle.
+     */
+    public function verifierMotDePasseActuel(): void
+    {
+        $erreursDejaFaites = (int) ($_SESSION['erreurs_mot_de_passe'] ?? 0);
+        if ($erreursDejaFaites >= self::ERREURS_MOT_DE_PASSE_MAX) {
+            $this->app->json(['correct' => false, 'bloque' => true]);
+            return;
+        }
+
+        $id = (int) $_SESSION['user']['id'];
+        $motDePasse = $this->texte($this->app->request()->data->password_actuel);
+        $correct = $this->bonMotDePasse(new User($this->db), $id, $motDePasse);
+
+        if ($correct) {
+            unset($_SESSION['erreurs_mot_de_passe']);
+        } else {
+            $_SESSION['erreurs_mot_de_passe'] = $erreursDejaFaites + 1;
+        }
+
+        $this->app->json(['correct' => $correct, 'bloque' => false]);
     }
 
     /** @return array<string,string> Erreurs du nouveau mot de passe (vide si tout va bien). */
