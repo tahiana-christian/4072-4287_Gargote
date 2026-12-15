@@ -70,6 +70,7 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
             $router->post('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
 
             $router->post('/plats', [PlatController::class, 'ajouter']);
+            $router->get('/plat/modif/@id:[0-9]+', [PlatController::class, 'afficherModification']);
             $router->get('/ajout/plat', [PlatController::class, 'afficherAjout']);
         }, [$gestionnaire]);
 
