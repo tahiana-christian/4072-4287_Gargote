@@ -39,6 +39,7 @@ $router->group('', function (Router $router) use ($config, $visiteur, $connecte,
         $router->group('', function (Router $router) {
             $router->get('/deconnexion', [AuthController::class, 'deconnecter']);
             $router->get('/plats', [PlatController::class, 'index']);
+            $router->get('/plats/filtre', [PlatController::class, 'lister']);
 
             $router->get('/commandes', [CommandeController::class, 'index']);
             $router->get('/profil', [AuthController::class, 'profil']);
