@@ -345,11 +345,11 @@ h2 {
 }
 
 /* 2. Page Plats (liste GET) : Saffron Masala cheffe + barre de filtres horizontale */
-.card:has(form[method="get"][action$="plats"]) {
+.card:has(form[method="get"][action$="plats"], #liste-plats) {
     overflow: visible;
 }
 
-.card:has(form[method="get"][action$="plats"])::after {
+.card:has(form[method="get"][action$="plats"], #liste-plats)::after {
     content: "";
     position: absolute;
     top: -22px;
@@ -364,7 +364,7 @@ h2 {
     pointer-events: none;
 }
 
-.card:has(form[method="get"][action$="plats"]) .titre-ligne {
+.card:has(form[method="get"][action$="plats"], #liste-plats) .titre-ligne {
     padding-right: 92px;
 }
 
@@ -397,6 +397,31 @@ h2 {
 
 .card form[method="get"][action$="plats"] > a:hover {
     background: #ece0cf;
+}
+
+/* Variante JS (sans <form>, filtres directement dans la carte) :
+   les 3 filtres sont alignés sur une grille de 3 colonnes */
+.card:has(#liste-plats) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+}
+
+.card:has(#liste-plats) > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.card:has(#liste-plats) > .champ {
+    grid-column: auto;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .card:has(#liste-plats) > .champ {
+        grid-column: 1 / -1;
+        margin-bottom: 14px;
+    }
 }
 
 /* 3. Connexion & Inscription : Adagio Dazzle cheffe */
@@ -1056,7 +1081,7 @@ summary {
 
     /* Sur très petit écran, on masque les personnages pour laisser toute la place au texte */
     .card.bienvenue::after,
-    .card:has(form[method="get"][action$="plats"])::after,
+    .card:has(form[method="get"][action$="plats"], #liste-plats)::after,
     .card.etroite:has(form[action$="connexion"])::after,
     .card.etroite:has(form[action$="inscription"])::after {
         display: none;
@@ -1064,7 +1089,7 @@ summary {
 
     .card.bienvenue h1,
     .card.bienvenue > .muted,
-    .card:has(form[method="get"][action$="plats"]) .titre-ligne,
+    .card:has(form[method="get"][action$="plats"], #liste-plats) .titre-ligne,
     .card.etroite:has(form[action$="connexion"]) h1,
     .card.etroite:has(form[action$="inscription"]) h1 {
         padding-right: 0;
