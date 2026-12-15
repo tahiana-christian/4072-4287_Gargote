@@ -88,9 +88,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     plats.forEach(function (plat) {
       const tr = document.createElement("tr");
+      const a = document.createElement("a");
+
+      a.textContent = plat.nom_plat;
+      a.setAttribute('href', '/plat/modif/' + plat.id);
 
       const tdNom = document.createElement("td");
-      tdNom.textContent = plat.nom_plat;
+      tdNom.appendChild(a);
 
       const tdQuantite = document.createElement("td");
       tdQuantite.textContent = plat.quantite;
