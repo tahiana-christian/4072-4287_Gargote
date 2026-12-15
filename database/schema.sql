@@ -8,6 +8,7 @@ DROP TABLE IF EXISTS etat_plat;
 DROP TABLE IF EXISTS historique_prix_plat;
 DROP TABLE IF EXISTS etat_client;
 DROP TABLE IF EXISTS table_gargote;
+DROP TABLE IF EXISTS stock;
 DROP TABLE IF EXISTS plat;
 DROP TABLE IF EXISTS etat;
 DROP TABLE IF EXISTS categorie;

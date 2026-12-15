@@ -33,86 +33,20 @@ class PlatController
     {
         $plat = new Plat($this->db);
 
-        $query = $this->app->request()->query;
-
-        $recherche = trim((string) ($query->recherche ?? ''));
-        $id_categorie = (int) ($query->categorie ?? 0);
-        $tri = (string) ($query->tri ?? 'nom_asc');
-
-
-        $plats = $plat->lister();
-
-
-        if ($recherche !== '') {
-            $plats = array_filter($plats, function ($p) use ($recherche) {
-                return stripos($p['nom_plat'], $recherche) !== false;
-            });
-        }
-
-
-        if ($id_categorie > 0) {
-            $plats = array_filter($plats, function ($p) use ($id_categorie) {
-                return (int) $p['id_categorie'] === $id_categorie;
-            });
-        }
-
-
-        switch ($tri) {
-            case 'nom_desc':
-                usort($plats, function ($a, $b) {
-                    return strcasecmp($b['nom_plat'], $a['nom_plat']);
-                });
-                break;
-
-            case 'prix_asc':
-                usort($plats, function ($a, $b) {
-                    return (float) $a['prix'] <=> (float) $b['prix'];
-                });
-                break;
-
-            case 'prix_desc':
-                usort($plats, function ($a, $b) {
-                    return (float) $b['prix'] <=> (float) $a['prix'];
-                });
-                break;
-
-            default:
-                $tri = 'nom_asc';
-
-                usort($plats, function ($a, $b) {
-                    return strcasecmp($a['nom_plat'], $b['nom_plat']);
-                });
-                break;
-        }
-
-
-        $total = count($plats);
-        $nbPages = max(1, (int) ceil($total / self::PAR_PAGE));
-
-        $page = (int) ($query->page ?? 1);
-        $page = min(max($page, 1), $nbPages);
-
-        $offset = ($page - 1) * self::PAR_PAGE;
-
-        $plats = array_slice(
-            array_values($plats),
-            $offset,
-            self::PAR_PAGE
-        );
-
-
         $this->app->render('plats/index', [
-            'plats' => $plats,
-            'total' => $total,
-            'page' => $page,
-            'nbPages' => $nbPages,
             'categories' => $plat->listerCategorie(),
-            'recherche' => $recherche,
-            'id_categorie' => $id_categorie,
-            'tri' => $tri,
         ], 'content');
 
         $this->app->render('layout', ['title' => 'Plats']);
+    }
+
+    public function lister(): void
+    {
+        $plat = new Plat($this->db);
+
+        $plats = $plat->lister();
+
+        $this->app->json($plats);
     }
 
     public function afficherAjout(): void
