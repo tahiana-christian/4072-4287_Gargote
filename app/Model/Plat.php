@@ -31,6 +31,20 @@ class Plat
         );
     }
 
+    public function trouverParId(int $id): ?array
+    {
+        $plat = $this->db->fetchRow(
+            'SELECT plat.id, plat.nom_plat, plat.prix,
+                    plat.id_categorie, categorie.nom_categorie, stock.quantite
+             FROM plat
+             JOIN categorie ON categorie.id = plat.id_categorie JOIN stock ON stock.id_plat = plat.id
+             WHERE plat.id = ?',
+            [$id]
+        );
+
+        return $plat === null ? null : $plat->getData();
+    }
+
     // ===== FIN : REQUÊTE AVEC PAGINATION =====
 
     public function listerCategorie(): array

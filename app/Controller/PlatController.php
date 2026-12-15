@@ -138,4 +138,28 @@ class PlatController
 
         $this->app->redirect('/ajout/plat?succes=1');
     }
+
+    public function afficherModification(string $id): void
+    {
+        $plat = new Plat($this->db);
+        $plat_trouve = $plat->trouverParId((int)$id);
+
+        if ($plat_trouve === null) {
+            $this->app->notFound();
+            return;
+        }
+
+        $saisie = [
+            'nom_plat' => (string) $plat_trouve['nom_plat'],
+            'prix' => (string) $plat_trouve['prix'],
+            'quantite' => (string) $plat_trouve['quantite'],
+            'id_categorie' => (string) $plat_trouve['id_categorie'],
+        ];
+
+        $this->app->render('plats/modifier', [
+            'categories' => $plat->listerCategorie(),
+            'saisie' => $saisie,
+        ], 'content');
+        $this->app->render('layout', ['title' => 'Modifier un client']);
+    }
 }
