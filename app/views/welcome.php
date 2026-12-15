@@ -13,7 +13,7 @@ $gestion = in_array($role, ['Gestionnaire', 'Administrateur'], true);
 <div class="card bienvenue">
     <?php if (isset($_SESSION['user'])): ?>
         <h1>Bonjour, <?= htmlspecialchars((string) $_SESSION['user']['login']) ?></h1>
-        <p class="muted">Bienvenue sur Gargantua. Que voulez-vous faire ?</p>
+        <p class="muted">Bienvenue chez Masala. Que voulez-vous faire ?</p>
 
         <div class="raccourcis">
             <a href="<?= $base_url ?>commandes/nouvelle">Nouvelle commande<span>Prendre la commande d'un client</span></a>
@@ -25,7 +25,7 @@ $gestion = in_array($role, ['Gestionnaire', 'Administrateur'], true);
             <?php endif; ?>
         </div>
     <?php else: ?>
-        <h1>Bienvenue sur Gargantua</h1>
+        <h1>Bienvenue chez Masala</h1>
         <p class="muted">L'application de gestion de la gargote : clients, plats et commandes.</p>
 
         <div class="raccourcis">

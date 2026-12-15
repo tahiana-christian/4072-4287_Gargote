@@ -1,5 +1,5 @@
 /*
- * JavaScript de Gargantua, chargé sur toutes les pages par app/views/layout.php.
+ * JavaScript de Masala, chargé sur toutes les pages par app/views/layout.php.
  * Chaque partie vérifie d'abord que les éléments dont elle a besoin existent sur la page.
  */
 

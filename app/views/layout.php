@@ -21,7 +21,7 @@
 <body>
     <aside class="menu-lateral">
         <div class="haut-menu">
-            <div class="brand">Gargantua<span>.</span></div>
+            <div class="brand">Masala<span>.</span></div>
             <!-- Visible seulement sur petit écran : affiche ou cache les liens -->
             <button type="button" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
