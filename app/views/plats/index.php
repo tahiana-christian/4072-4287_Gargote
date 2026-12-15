@@ -1,13 +1,6 @@
 <?php
 /**
- * @var array<int,mixed> $plats
  * @var array<int,mixed> $categories
- * @var int $total
- * @var int $page
- * @var int $nbPages
- * @var int $id_categorie
- * @var string $recherche
- * @var string $tri
  * @var string $base_url
  */
 ?>
@@ -21,97 +14,58 @@
         <?php endif; ?>
     </div>
 
-    <form method="get" action="<?= $base_url ?>plats">
+    <div class="champ">
+        <label for="recherche">Rechercher un plat</label>
+        <input type="text" id="recherche" placeholder="Nom du plat">
+    </div>
 
-        <div class="champ">
-            <label for="recherche">Rechercher un plat</label>
-            <input type="text" id="recherche" name="recherche" placeholder="Nom du plat..." 
-             value="<?= htmlspecialchars($recherche) ?>">
-        </div>
+    <div class="champ">
+        <label for="categorie">Catégorie</label>
 
-        <div class="champ">
-            <label for="categorie">Catégorie</label>
+        <select id="categorie">
+            <option value="0">Toutes les catégories</option>
 
-            <select name="categorie" id="categorie">
-                <option value="0">Toutes les catégories</option>
-
-                <?php foreach ($categories as $categorie): ?>
-                    <option
-                        value="<?= (int) $categorie['id'] ?>"
-                        <?= $id_categorie === (int) $categorie['id'] ? 'selected' : '' ?>
-                    >
-                        <?= htmlspecialchars($categorie['nom_categorie']) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-
-        <div class="champ">
-            <label for="tri">Trier par</label>
-
-            <select name="tri" id="tri">
-                <option value="nom_asc" <?= $tri === 'nom_asc' ? 'selected' : '' ?>>
-                    Nom (A à Z)
+            <?php foreach ($categories as $categorie): ?>
+                <option value="<?= (int) $categorie['id'] ?>">
+                    <?= htmlspecialchars($categorie['nom_categorie']) ?>
                 </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
 
-                <option value="nom_desc" <?= $tri === 'nom_desc' ? 'selected' : '' ?>>
-                    Nom (Z à A)
-                </option>
+    <div class="champ">
+        <label for="tri">Trier par</label>
 
-                <option value="prix_asc" <?= $tri === 'prix_asc' ? 'selected' : '' ?>>
-                    Prix croissant
-                </option>
+        <select id="tri">
+            <option value="nom_asc">Nom (A à Z)</option>
+            <option value="nom_desc">Nom (Z à A)</option>
+            <option value="prix_asc">Prix croissant</option>
+            <option value="prix_desc">Prix décroissant</option>
+        </select>
+    </div>
 
-                <option value="prix_desc" <?= $tri === 'prix_desc' ? 'selected' : '' ?>>
-                    Prix décroissant
-                </option>
-            </select>
-        </div>
+    <p id="nombre-plats" class="muted"></p>
 
-        <button type="submit">Appliquer</button>
+    <table>
+        <thead>
+            <tr>
+                <th>Plat</th>
+                <th>Disponible</th>
+                <th>Catégorie</th>
+                <th class="nombre">Prix (Ar)</th>
+            </tr>
+        </thead>
 
-        <a href="<?= $base_url ?>plats">Réinitialiser</a>
-    </form>
+        <tbody id="liste-plats"
+               data-url="<?= $base_url ?>api/plats">
 
-    <?php if ($total === 0): ?>
+        </tbody>
+    </table>
 
-        <p class="vide">Aucun plat ne correspond à votre recherche.</p>
-
-    <?php else: ?>
-
-        <p class="muted"><?= $total ?> plat(s) trouvé(s)</p>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Plat</th>
-                    <th>Disponible</th>
-                    <th>Catégorie</th>
-                    <th class="nombre">Prix (Ar)</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <?php foreach ($plats as $plat): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($plat['nom_plat']) ?></td>
-                        <td><?= htmlspecialchars($plat['quantite']) ?></td>
-                        <td><?= htmlspecialchars($plat['nom_categorie']) ?></td>
-                        <td class="nombre">
-                            <?= number_format((float) $plat['prix'], 0, ',', ' ') ?>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-
-        <?php
-        $this->render('partials/pagination', [
-            'page' => $page,
-            'nbPages' => $nbPages,
-            'lien' => 'plats'
-        ]);
-        ?>
-
-    <?php endif; ?>
+    <p id="message-plats" class="vide" hidden></p>
 </div>
+
+<script
+    src="<?= $base_url ?>assets/js/plats.js" defer
+    nonce="<?= htmlspecialchars($csp_nonce, ENT_QUOTES, 'UTF-8') ?>">
+</script>
